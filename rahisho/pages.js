@@ -109,7 +109,7 @@ function renderSwipeDeck(){
  const count=TRIPS.length;
  const slots=[-1,0,1].map(offset=>{
   const idx=(swipeIndex+offset+count)%count,t=TRIPS[idx],active=offset===0;
-  return `<article class="carousel-trip ${active?'is-active':offset<0?'is-prev':'is-next'}" data-carousel-index="${idx}" data-trip="${t.id}" tabindex="0" role="button" aria-label="${active?'جزئیات':'نمایش'} ${t.title}">
+  return `<article class="carousel-trip ${active?'is-active':offset<0?'is-prev':'is-next'}" style="--slot:${offset};--slot-x:${offset===0?'0%':offset<0?'-88%':'88%'}" data-carousel-index="${idx}" data-trip="${t.id}" tabindex="0" role="button" aria-label="جزئیات سفر ${t.title}">
    <div class="carousel-photo" style="background:${t.cover}">
     <span class="carousel-photo-glow"></span><span class="carousel-emoji">${t.emoji}</span>
     <span class="carousel-days">${F(t.left)} روز تا سفر</span>
@@ -126,12 +126,26 @@ function renderSwipeDeck(){
  }).join('');
  return `<div class="trip-carousel" id="trip-carousel" aria-label="گالری سفرها"><div class="carousel-track">${slots}</div><div class="carousel-hint"><span>‹</span><i></i> برای دیدن سفر بعدی بکشید <i></i><span>›</span></div></div>`;
 }
+function moveCarousel(direction){
+ const list=$('#trip-swipe-list'),track=$('.carousel-track',list);
+ if(!track||swipeBusy||TRIPS.length<2)return;
+ swipeBusy=true;
+ const current=$('.carousel-trip.is-active',track);
+ const next=$(direction>0?'.carousel-trip.is-next':'.carousel-trip.is-prev',track);
+ if(!current||!next){swipeIndex=(swipeIndex+direction+TRIPS.length)%TRIPS.length;list.innerHTML=renderSwipeDeck();bindSwipeDeck();swipeBusy=false;return}
+ current.classList.remove('is-active');current.classList.add(direction>0?'is-leaving-left':'is-leaving-right');
+ next.classList.remove(direction>0?'is-next':'is-prev');next.classList.add('is-active','is-entering');
+ window.setTimeout(()=>{
+  swipeIndex=(swipeIndex+direction+TRIPS.length)%TRIPS.length;
+  list.innerHTML=renderSwipeDeck();bindSwipeDeck();swipeBusy=false;
+ },390);
+}
 function bindSwipeDeck(){
  const track=$('.carousel-track');if(!track)return;
- let startX=0,startY=0,dragging=false,moved=false;
- track.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;dragging=true;moved=false;track.setPointerCapture?.(e.pointerId)});
- track.addEventListener('pointermove',e=>{if(!dragging)return;if(Math.abs(e.clientX-startX)>Math.abs(e.clientY-startY)+8)moved=true});
- const finish=e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX;if(moved&&Math.abs(dx)>45){suppressSwipeClick=true;swipeIndex=(swipeIndex+(dx<0?1:-1)+TRIPS.length)%TRIPS.length;const list=$('#trip-swipe-list');if(list){list.innerHTML=renderSwipeDeck();bindSwipeDeck()}setTimeout(()=>suppressSwipeClick=false,250)}};
+ let startX=0,startY=0,dragging=false,moved=false,pointerId=null;
+ track.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;startX=e.clientX;startY=e.clientY;dragging=true;moved=false;pointerId=e.pointerId;track.setPointerCapture?.(e.pointerId)});
+ track.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>Math.abs(dy)+8)moved=true});
+ const finish=e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX;if(moved&&Math.abs(dx)>42){suppressSwipeClick=true;moveCarousel(dx<0?1:-1);window.setTimeout(()=>suppressSwipeClick=false,450)}pointerId=null};
  track.addEventListener('pointerup',finish);track.addEventListener('pointercancel',finish);
 }
 /* ---------- trip detail ---------- */
@@ -219,7 +233,7 @@ document.addEventListener('click',e=>{
   if(t.closest('#fab-trip')){openPro();return}
   if(t.closest('#fab-friend')){openAddFriend();return}
   const ff=t.closest('[data-ff]');if(ff){friendFilter=ff.dataset.ff;renderFriends();return}
-  const carouselCard=t.closest('[data-carousel-index]');if(carouselCard){if(suppressSwipeClick){suppressSwipeClick=false;return}const idx=Number(carouselCard.dataset.carouselIndex);if(idx!==swipeIndex){swipeIndex=idx;const l=$('#trip-swipe-list');if(l){l.innerHTML=renderSwipeDeck();bindSwipeDeck()}}else{detail=carouselCard.dataset.trip;tab='events';renderTrips();window.scrollTo({top:0})}return}
+  const carouselCard=t.closest('[data-carousel-index]');if(carouselCard){if(suppressSwipeClick){suppressSwipeClick=false;return}detail=carouselCard.dataset.trip;tab='events';renderTrips();window.scrollTo({top:0});return}
   const tabBtn=t.closest('[data-tab]');if(tabBtn){tab=tabBtn.dataset.tab;renderTrips();return}
   const evEl=t.closest('[data-ev]');if(evEl){const k=evEl.dataset.ev;S.open[k]=!S.open[k];save();evEl.classList.toggle('open',!!S.open[k]);return}
   const a=t.closest('[data-act]');if(!a)return;const act=a.dataset.act,tr=detail&&TRIP(detail);

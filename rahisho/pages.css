@@ -164,13 +164,17 @@ button.tile{cursor:pointer}.tile.on{border-color:#F7D100;background:#F7D1001a}
 }
 
 
-/* ===== Rahisho infinite trip carousel ===== */
+/* ===== Rahisho infinite trip carousel — smooth responsive edition ===== */
 .trip-list.swipe-list{display:block;min-height:500px;padding:8px 0 0;overflow:hidden;isolation:isolate}
 .trip-carousel{width:100%;max-width:1040px;margin:0 auto;overflow:hidden;padding:8px 0 4px;direction:ltr}
 .carousel-track{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;touch-action:pan-y;user-select:none;cursor:grab}
 .carousel-track:active{cursor:grabbing}
-.carousel-trip{direction:rtl;position:relative;flex:0 0 27%;height:390px;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff20;border-radius:25px;background:#111b31;box-shadow:0 14px 36px #0006;opacity:.62;transform:scale(.91);filter:saturate(.78);transition:transform .35s ease,opacity .35s ease,filter .35s ease,border-color .35s;cursor:pointer;outline:none}
-.carousel-trip.is-active{flex-basis:32%;height:440px;opacity:1;transform:scale(1);filter:none;border-color:#F7D10066;box-shadow:0 22px 50px #0009,0 0 0 1px #F7D10012}
+.carousel-trip{direction:rtl;position:relative;flex:0 0 27%;height:390px;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff20;border-radius:25px;background:#111b31;box-shadow:0 14px 36px #0006;opacity:.58;transform:scale(.90);filter:saturate(.78);transition:flex-basis .38s cubic-bezier(.22,.75,.25,1),height .38s cubic-bezier(.22,.75,.25,1),transform .38s cubic-bezier(.22,.75,.25,1),opacity .38s ease,filter .38s ease,border-color .38s,box-shadow .38s;cursor:pointer;outline:none;will-change:transform,opacity}
+.carousel-trip.is-active{flex-basis:32%;height:440px;opacity:1;transform:scale(1);filter:none;border-color:#F7D10066;box-shadow:0 22px 50px #0009,0 0 0 1px #F7D10012;z-index:2}
+.carousel-trip.is-leaving-left{opacity:0;transform:translateX(-115%) rotate(-7deg) scale(.84);filter:blur(2px)}
+.carousel-trip.is-leaving-right{opacity:0;transform:translateX(115%) rotate(7deg) scale(.84);filter:blur(2px)}
+.carousel-trip.is-entering{animation:carousel-arrive .38s cubic-bezier(.22,.75,.25,1) both}
+@keyframes carousel-arrive{from{filter:blur(2px);opacity:.35}to{filter:none;opacity:1}}
 .carousel-trip:focus-visible{outline:2px solid #F7D100;outline-offset:3px}
 .carousel-photo{position:relative;isolation:isolate;flex:0 0 52%;display:grid;place-items:center;overflow:hidden;background-size:cover!important}
 .carousel-photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#07101d12 20%,#07101dd9 100%),radial-gradient(circle at 50% 35%,#ffffff25,transparent 45%)}
@@ -191,16 +195,27 @@ button.tile{cursor:pointer}.tile.on{border-color:#F7D100;background:#F7D1001a}
 .carousel-hint i{display:block;width:24px;height:1px;background:#ffffff25}
 .carousel-hint span{font-size:18px;color:#F7D100}
 @media(max-width:760px){
- .trip-list.swipe-list{min-height:465px}
- .trip-carousel{padding:8px 0}
- .carousel-track{gap:12px;justify-content:flex-start;padding:0 calc((100% - 78%) / 2)}
- .carousel-trip{flex:0 0 78%;height:390px;opacity:.45;transform:scale(.88)}
- .carousel-trip.is-active{flex-basis:78%;height:420px;opacity:1;transform:scale(1)}
- .carousel-photo{flex-basis:49%}.carousel-emoji{font-size:78px}
+ .trip-list.swipe-list{min-height:475px;padding:5px 0 0}
+ .trip-carousel{padding:7px 0 4px;overflow:hidden}
+ .carousel-track{position:relative;display:block;height:430px;width:100%;padding:0;overflow:visible}
+ .carousel-trip,.carousel-trip.is-active{position:absolute;left:50%;top:50%;width:min(78%,330px);height:405px;flex:none;transform:translate(-50%,-50%) translateX(var(--slot-x)) scale(.86);transform-origin:center;opacity:.48;filter:saturate(.72);transition:transform .42s cubic-bezier(.22,.75,.25,1),opacity .42s ease,filter .42s ease,height .42s ease;}
+ .carousel-trip.is-active{height:420px;transform:translate(-50%,-50%) translateX(0) scale(1);opacity:1;filter:none;z-index:3}
+ .carousel-trip.is-prev,.carousel-trip.is-next{z-index:1}
+ .carousel-trip.is-leaving-left{transform:translate(-50%,-50%) translateX(-145%) rotate(-6deg) scale(.78);opacity:0}
+ .carousel-trip.is-leaving-right{transform:translate(-50%,-50%) translateX(145%) rotate(6deg) scale(.78);opacity:0}
+ .carousel-photo{flex-basis:48%}.carousel-emoji{font-size:76px}
+ .carousel-info{padding:12px 15px 13px;gap:5px}
+ .carousel-info h3{font-size:16px}.carousel-description{font-size:9px;line-height:1.7}
+ .carousel-hint{margin-top:9px;font-size:9px}
 }
-@media(max-width:420px){
- .carousel-track{padding:0 9%}
- .carousel-trip,.carousel-trip.is-active{flex-basis:82%}
- .carousel-trip{height:375px}.carousel-trip.is-active{height:405px}
- .carousel-info{padding:12px 15px}
+@media(max-width:390px){
+ .trip-list.swipe-list{min-height:455px}
+ .carousel-track{height:410px}
+ .carousel-trip,.carousel-trip.is-active{width:min(80%,300px);height:385px}
+ .carousel-trip.is-active{height:400px}
+ .carousel-photo{flex-basis:46%}.carousel-emoji{font-size:68px}
+ .carousel-info{padding:10px 13px 11px}
+ .carousel-info h3{font-size:15px}.carousel-place{font-size:9px}
+ .carousel-details{font-size:8px}
 }
+@media(prefers-reduced-motion:reduce){.carousel-trip,.carousel-trip.is-entering{transition:none!important;animation:none!important}}
