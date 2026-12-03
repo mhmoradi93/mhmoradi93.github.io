@@ -107,3 +107,58 @@ button.tile{cursor:pointer}.tile.on{border-color:#F7D100;background:#F7D1001a}
 @media(max-width:850px){.page-inner{padding-bottom:150px}.fab{inset-inline-start:18px;bottom:88px}.page-hero{border-radius:24px;padding:18px 16px 16px}.page-hero h1{font-size:24px}.tcard{grid-template-columns:40% 1fr}.temoji{font-size:44px}.count-tiles{gap:7px}.tile b{font-size:22px}.tile span{font-size:10px}.tinfo h3{font-size:15.5px}.tfoot{flex-wrap:wrap}}
 @media(max-width:390px){.tile{padding:10px 8px}.tile span{font-size:9.5px}}
 .next-icon{background:#F7D100;color:#1b1600}
+
+
+/* ===== Swipe travel deck: only the upcoming-trip list ===== */
+.trip-list.swipe-list{
+ position:relative;display:flex;flex-direction:column;align-items:center;gap:0;
+ min-height:560px;padding:8px 0 2px;isolation:isolate;
+}
+.tinder-card{
+ position:relative;z-index:2;width:min(100%,430px);height:490px;display:flex;flex-direction:column;
+ overflow:hidden;border:1px solid #ffffff20;border-radius:28px;background:#111b31;
+ box-shadow:0 22px 55px #0008,0 5px 16px #0005;cursor:grab;user-select:none;
+ touch-action:pan-y;transition:transform .24s ease,opacity .24s ease,border-color .2s;
+}
+.tinder-card:focus-visible{outline:2px solid #F7D100;outline-offset:4px}
+.tinder-card.dragging{transition:none;cursor:grabbing}
+.tinder-cover{position:relative;isolation:isolate;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tinder-cover:before,.swipe-under:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:radial-gradient(circle at 50% 35%,#ffffff22,transparent 36%),linear-gradient(180deg,transparent 38%,#07101de8 100%);
+}
+.tinder-cover:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff18;border-radius:19px;pointer-events:none}
+.tinder-glow{position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff16;filter:blur(2px);top:12%;left:calc(50% - 110px)}
+.tinder-emoji{font-size:112px;filter:drop-shadow(0 16px 18px #0008);transform:translateY(-13px);animation:tripFloat 4s ease-in-out infinite}
+@keyframes tripFloat{0%,100%{transform:translateY(-13px)}50%{transform:translateY(-23px)}}
+.tinder-days,.tinder-count{position:absolute;top:24px;padding:8px 12px;border:1px solid #ffffff30;border-radius:99px;background:#081222a8;color:#F7D100;font-size:11px;font-weight:800;backdrop-filter:blur(10px)}
+.tinder-days{inset-inline-start:24px}.tinder-count{inset-inline-end:24px;color:#fff}
+.tinder-cover-caption{position:absolute;inset-inline:25px;bottom:22px;color:#fff;text-align:start}
+.tinder-cover-caption small{display:inline-block;color:#F7D100;font-size:10px;font-weight:800;margin-bottom:5px}
+.tinder-cover-caption h3{margin:0;font-size:22px;line-height:1.55;font-weight:900;text-shadow:0 2px 12px #0008}
+.tinder-cover-caption span{display:block;margin-top:3px;color:#e4e9f4;font-size:12px}
+.tinder-info{padding:16px 21px 14px;display:flex;flex-direction:column;gap:11px;background:linear-gradient(145deg,#17233d,#101a30)}
+.tinder-date{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tinder-date>span{font-size:17px}.tinder-date b{font-size:13px;color:#fff}.tinder-date small{font-size:10px;color:var(--muted);margin-inline-start:auto}
+.tinder-meta{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #ffffff14}
+.tinder-footnote{font-size:10px;color:#8996b2;text-align:center;padding-top:1px}
+.swipe-actions{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:17px;position:relative;z-index:3}
+.swipe-actions button{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:transform .18s,filter .18s;box-shadow:0 8px 22px #0005}
+.swipe-actions button:hover{transform:scale(1.09);filter:brightness(1.12)}
+.swipe-nope{border:1px solid #ffffff24;background:#18233a;color:#ff737b;font-size:35px;font-weight:300;line-height:1}
+.swipe-like{border:1px solid #F7D10066;background:#F7D100;color:#1b1600;font-size:25px}
+.swipe-under{position:absolute;z-index:1;top:18px;width:min(calc(100% - 22px),408px);height:470px;border:1px solid #ffffff18;border-radius:28px;opacity:.5;transform:scale(.965) translateY(9px);overflow:hidden;display:grid;place-items:center}
+.swipe-under span{font-size:90px;filter:blur(.3px);opacity:.55}
+.tinder-card.swipe-out-left{transform:translate(-125%,12px) rotate(-17deg)!important;opacity:0!important}
+.tinder-card.swipe-out-right{transform:translate(125%,12px) rotate(17deg)!important;opacity:0!important}
+.swipe-empty{width:min(100%,430px);min-height:390px;border:1px dashed #ffffff30;border-radius:26px;background:#ffffff08;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.swipe-empty>span{font-size:42px;color:#F7D100}.swipe-empty h3{margin:14px 0 5px;font-size:18px}.swipe-empty p{margin:0 0 18px;color:var(--muted);font-size:12px}
+.swipe-empty button{border:0;border-radius:99px;background:#F7D100;color:#1b1600;padding:11px 20px;font:700 12px inherit;font-family:inherit;cursor:pointer}
+@media(max-width:600px){
+ .trip-list.swipe-list{min-height:510px;padding-top:5px}
+ .tinder-card{height:min(68vh,470px);min-height:410px;border-radius:24px}
+ .tinder-cover-caption{inset-inline:20px;bottom:19px}.tinder-cover-caption h3{font-size:19px}
+ .tinder-emoji{font-size:96px}.tinder-info{padding:14px 17px 12px}
+ .swipe-under{height:min(calc(68vh - 20px),450px);min-height:390px}
+ .swipe-actions button{width:54px;height:54px}
+}
