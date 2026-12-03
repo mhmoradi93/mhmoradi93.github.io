@@ -105,46 +105,35 @@ function renderTrips(){
   bindSwipeDeck();
 }
 function renderSwipeDeck(){
- const t=TRIPS[swipeIndex];
- if(!t)return `<div class="swipe-empty"><span>✦</span><h3>همه‌ی سفرها رو دیدی!</h3><p>برای مرور دوباره‌ی سفرها، از نو شروع کن.</p><button type="button" data-swipe-reset>نمایش دوباره‌ی سفرها</button></div>`;
- const next=TRIPS[swipeIndex+1];
- return `${next?`<div class="swipe-under" style="background:${next.cover}"><span>${next.emoji}</span></div>`:''}
- <article class="tinder-card" data-swipe-card data-trip="${t.id}" tabindex="0" role="button" aria-label="جزئیات ${t.title}">
-  <div class="tinder-cover" style="background:${t.cover}">
-   <span class="tinder-glow"></span><span class="tinder-emoji">${t.emoji}</span>
-   <span class="tinder-days">${F(t.left)} روز تا سفر</span>
-   <span class="tinder-count">${F(swipeIndex+1)} / ${F(TRIPS.length)}</span>
-   <div class="tinder-cover-caption"><small>پیشنهاد راهیشو</small><h3>${t.title}</h3><span>📍 ${t.place}</span></div>
-  </div>
-  <div class="tinder-info">
-   <div class="tinder-date"><span>🗓</span><b>${t.short}</b><small>${t.dates}</small></div>
-   <div class="tinder-meta"><span class="stack">${t.members.slice(0,3).map(m=>avatar(m,'sm')).join('')}${t.members.length>3?`<i>+${F(t.members.length-3)}</i>`:''}</span><span class="tbadge ${isReg(t)?'ok':''}">${isReg(t)?'✓ ثبت‌نام‌شده':'ثبت‌نام باز'}</span></div>
-   <div class="tinder-footnote">برای دیدن برنامه و جزئیات سفر، کارت رو لمس کن.</div>
-  </div>
- </article>
- <div class="swipe-actions">
-  <button type="button" class="swipe-nope" data-swipe-next aria-label="رد کردن این سفر" title="رد کردن">×</button>
-  <button type="button" class="swipe-like" data-swipe-detail="${t.id}" aria-label="مشاهده‌ی جزئیات سفر" title="جزئیات سفر">♥</button>
- </div>`;
+ if(!TRIPS.length)return '';
+ const count=TRIPS.length;
+ const slots=[-1,0,1].map(offset=>{
+  const idx=(swipeIndex+offset+count)%count,t=TRIPS[idx],active=offset===0;
+  return `<article class="carousel-trip ${active?'is-active':offset<0?'is-prev':'is-next'}" data-carousel-index="${idx}" data-trip="${t.id}" tabindex="0" role="button" aria-label="${active?'جزئیات':'نمایش'} ${t.title}">
+   <div class="carousel-photo" style="background:${t.cover}">
+    <span class="carousel-photo-glow"></span><span class="carousel-emoji">${t.emoji}</span>
+    <span class="carousel-days">${F(t.left)} روز تا سفر</span>
+    <span class="carousel-counter">${F(idx+1)} / ${F(count)}</span>
+   </div>
+   <div class="carousel-info">
+    <small class="carousel-kicker">پیشنهاد راهیشو</small>
+    <h3>${t.title}</h3><p class="carousel-place">⌖ ${t.place}</p>
+    <div class="carousel-description">یک تجربه‌ی تازه برای کشف مقصدی متفاوت و ساختن خاطره‌های ماندگار.</div>
+    <div class="carousel-details"><span>▣ ${t.short}</span><span>◉ ${F(t.members.length)} همسفر</span></div>
+    <div class="carousel-bottom"><span class="stack">${t.members.slice(0,3).map(m=>avatar(m,'sm')).join('')}${t.members.length>3?`<i>+${F(t.members.length-3)}</i>`:''}</span><span class="tbadge ${isReg(t)?'ok':''}">${isReg(t)?'✓ ثبت‌نام‌شده':'ثبت‌نام باز'}</span></div>
+   </div>
+  </article>`;
+ }).join('');
+ return `<div class="trip-carousel" id="trip-carousel" aria-label="گالری سفرها"><div class="carousel-track">${slots}</div><div class="carousel-hint"><span>‹</span><i></i> برای دیدن سفر بعدی بکشید <i></i><span>›</span></div></div>`;
 }
 function bindSwipeDeck(){
- const list=$('#trip-swipe-list');if(!list)return;
- const card=$('[data-swipe-card]',list);
- const reset=$('[data-swipe-reset]',list);
- if(reset)reset.addEventListener('click',()=>{swipeIndex=0;list.innerHTML=renderSwipeDeck();bindSwipeDeck()});
- if(!card)return;
- let startX=0,startY=0,dragging=false;
- card.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;startX=e.clientX;startY=e.clientY;dragging=true;card.setPointerCapture?.(e.pointerId);card.classList.add('dragging')});
- card.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>Math.abs(dy)){card.style.transform=`translateX(${dx}px) rotate(${dx*.035}deg)`;card.style.opacity=String(Math.max(.45,1-Math.abs(dx)/650))}});
- const finish=e=>{if(!dragging)return;dragging=false;card.classList.remove('dragging');const dx=e.clientX-startX; if(Math.abs(dx)>85){suppressSwipeClick=true;setTimeout(()=>suppressSwipeClick=false,450);advanceSwipe(dx>0?'right':'left')}else{card.style.transform='';card.style.opacity=''}};
- card.addEventListener('pointerup',finish);card.addEventListener('pointercancel',finish);
+ const track=$('.carousel-track');if(!track)return;
+ let startX=0,startY=0,dragging=false,moved=false;
+ track.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;dragging=true;moved=false;track.setPointerCapture?.(e.pointerId)});
+ track.addEventListener('pointermove',e=>{if(!dragging)return;if(Math.abs(e.clientX-startX)>Math.abs(e.clientY-startY)+8)moved=true});
+ const finish=e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX;if(moved&&Math.abs(dx)>45){suppressSwipeClick=true;swipeIndex=(swipeIndex+(dx<0?1:-1)+TRIPS.length)%TRIPS.length;const list=$('#trip-swipe-list');if(list){list.innerHTML=renderSwipeDeck();bindSwipeDeck()}setTimeout(()=>suppressSwipeClick=false,250)}};
+ track.addEventListener('pointerup',finish);track.addEventListener('pointercancel',finish);
 }
-function advanceSwipe(direction){
- if(swipeBusy)return;const card=$('[data-swipe-card]');if(!card)return;swipeBusy=true;
- card.classList.add(direction==='left'?'swipe-out-left':'swipe-out-right');
- setTimeout(()=>{swipeIndex=Math.min(swipeIndex+1,TRIPS.length);const list=$('#trip-swipe-list');if(list){list.innerHTML=renderSwipeDeck();bindSwipeDeck()}swipeBusy=false},260);
-}
-
 /* ---------- trip detail ---------- */
 function renderDetail(el){
   const t=TRIP(detail);
@@ -229,11 +218,8 @@ document.addEventListener('click',e=>{
   if(t.closest('#af-send')){const v=$('#af-code').value.trim();if(v.length<6){toast('کد باید ۶ حرف باشد');return}closeM('af-modal');toast('درخواست دوستی ارسال شد');return}
   if(t.closest('#fab-trip')){openPro();return}
   if(t.closest('#fab-friend')){openAddFriend();return}
-  if(t.closest('[data-swipe-reset]')){swipeIndex=0;const l=$('#trip-swipe-list');if(l){l.innerHTML=renderSwipeDeck();bindSwipeDeck()}return}
-  if(t.closest('[data-swipe-next]')){advanceSwipe('left');return}
-  const swipeDetail=t.closest('[data-swipe-detail]');if(swipeDetail){detail=swipeDetail.dataset.swipeDetail;tab='events';renderTrips();window.scrollTo({top:0});return}
   const ff=t.closest('[data-ff]');if(ff){friendFilter=ff.dataset.ff;renderFriends();return}
-  const tc=t.closest('[data-swipe-card]');if(tc){if(suppressSwipeClick){suppressSwipeClick=false;return}detail=tc.dataset.trip;tab='events';renderTrips();window.scrollTo({top:0});return}
+  const carouselCard=t.closest('[data-carousel-index]');if(carouselCard){if(suppressSwipeClick){suppressSwipeClick=false;return}const idx=Number(carouselCard.dataset.carouselIndex);if(idx!==swipeIndex){swipeIndex=idx;const l=$('#trip-swipe-list');if(l){l.innerHTML=renderSwipeDeck();bindSwipeDeck()}}else{detail=carouselCard.dataset.trip;tab='events';renderTrips();window.scrollTo({top:0})}return}
   const tabBtn=t.closest('[data-tab]');if(tabBtn){tab=tabBtn.dataset.tab;renderTrips();return}
   const evEl=t.closest('[data-ev]');if(evEl){const k=evEl.dataset.ev;S.open[k]=!S.open[k];save();evEl.classList.toggle('open',!!S.open[k]);return}
   const a=t.closest('[data-act]');if(!a)return;const act=a.dataset.act,tr=detail&&TRIP(detail);
@@ -259,7 +245,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const c=e.target.closest('input[type=checkbox][data-item]');if(!c||!detail)return;const tr=TRIP(detail),l=lists(tr).find(x=>x.id===c.closest('.cl').dataset.list);l.items[+c.dataset.item].done=c.checked;save();renderTrips()});
 document.addEventListener('keydown',e=>{
   if(e.target.matches&&e.target.matches('[data-add]')&&e.key==='Enter'){const v=e.target.value.trim();if(!v)return;const tr=TRIP(detail),l=lists(tr).find(x=>x.id===e.target.closest('.cl').dataset.list);l.items.push({t:v,done:false});save();renderTrips();const box=$(`.cl[data-list="${l.id}"] [data-add]`);box&&box.focus()}
-  else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-swipe-card],.ev')){e.preventDefault();e.target.click()}
+  else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-carousel-index],.ev')){e.preventDefault();e.target.click()}
   else if(e.key==='Escape')['pro-modal','bd-modal','af-modal'].forEach(id=>{const m=document.getElementById(id);m&&m.classList.contains('open')&&closeM(id)});
 });
 document.addEventListener('input',e=>{if(e.target.id==='fsearch'){friendQuery=e.target.value;const pos=e.target.selectionStart;renderFriends();const s=$('#fsearch');s.focus();s.setSelectionRange(pos,pos)}});
