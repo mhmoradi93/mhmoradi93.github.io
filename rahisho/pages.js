@@ -108,8 +108,10 @@ function renderTrips(){
    if(selected.length)bindSwipeDeck();
  }
 function renderSwipeDeck(){
- if(!TRIPS.length)return '';
- const count=TRIPS.length;
+ const deckTrips=visibleTrips();
+ if(!deckTrips.length)return '';
+ const count=deckTrips.length;
+ swipeIndex=((swipeIndex%count)+count)%count;
  const slots=[-1,0,1].map(offset=>{
   const idx=(swipeIndex+offset+count)%count,t=deckTrips[idx],active=offset===0;
   return `<article class="carousel-trip ${active?'is-active':offset<0?'is-prev':'is-next'}" style="--slot:${offset};--slot-x:${offset===0?'0%':offset<0?'-88%':'88%'}" data-carousel-index="${idx}" data-trip="${t.id}" tabindex="0" role="button" aria-label="جزئیات سفر ${t.title}">
@@ -227,6 +229,14 @@ function openAddFriend(){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const t=e.target;
+  const journeyFilter=t.closest('[data-jfilter]');
+  if(journeyFilter){tripFilter=journeyFilter.dataset.jfilter;swipeIndex=0;detail=null;renderTrips();return}
+  const equipmentTab=t.closest('[data-equipment-mode]');
+  if(equipmentTab){equipmentMode=equipmentTab.dataset.equipmentMode;equipmentDetail=null;renderEquipment();return}
+  const equipmentCard=t.closest('[data-equipment]');
+  if(equipmentCard){equipmentDetail=equipmentCard.dataset.equipment;renderEquipment();window.scrollTo({top:0});return}
+  if(t.closest('[data-equip-back]')){equipmentDetail=null;renderEquipment();return}
+
   const closer=t.closest('[data-close]');if(closer&&['pro-modal','bd-modal','af-modal'].includes(closer.dataset.close)){closeM(closer.dataset.close);return}
   if(t.classList&&t.classList.contains('modal-backdrop')&&['pro-modal','bd-modal','af-modal'].includes(t.id)){closeM(t.id);return}
   if(t.closest('#pro-buy')){toast('پرداخت در نسخه‌ی نمایشی فعال نیست؛ در نسخه‌ی نهایی به درگاه پرداخت وصل می‌شود');return}
