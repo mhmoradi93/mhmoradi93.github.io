@@ -18,8 +18,8 @@
       <a class="brand" href="#home" aria-label="راهیشو"><span class="brand-mark">ر</span><span>راهیشو</span></a>
       <nav class="rail-nav">
         <button class="rail-item active" data-page="home"><span>⌂</span><small>اطلس</small></button>
-        <button class="rail-item" data-page="journeys"><span>◷</span><small>سفرها</small></button>
-        <button class="rail-item" data-page="community"><span>✳</span><small>دوستان</small></button>
+        <button class="rail-item" data-page="journeys"><span>◷</span><small>برنامه‌ها</small></button>
+        <button class="rail-item" data-page="community"><span>✳</span><small>لوازم</small></button>
         <button class="rail-item" data-page="profile"><span>◉</span><small>پروفایل</small></button>
       </nav>
       <button class="rail-help" title="راهنما">؟</button>
@@ -84,7 +84,7 @@
     <main class="main page" id="page-community" hidden></main>
 
     <nav class="bottom-nav" aria-label="ناوبری موبایل">
-      <button class="active" data-page="home"><span>⌂</span><small>اطلس</small></button><button data-page="journeys"><span>◷</span><small>سفرها</small></button><button data-page="community"><span>✳</span><small>دوستان</small></button><button data-page="profile"><span>◉</span><small>من</small></button>
+      <button class="active" data-page="home"><span>⌂</span><small>اطلس</small></button><button data-page="journeys"><span>◷</span><small>برنامه‌ها</small></button><button data-page="community"><span>✳</span><small>لوازم</small></button><button data-page="profile"><span>◉</span><small>من</small></button>
     </nav>
   </div>
 
@@ -100,7 +100,7 @@
   <div class="modal-backdrop" id="iran-modal" aria-hidden="true">
     <section class="modal iran-modal" role="dialog" aria-modal="true" aria-labelledby="iran-title">
       <button class="modal-close" data-close="iran-modal" aria-label="بستن">×</button><span class="modal-kicker">ایران‌گردی‌های تو</span><h2 id="iran-title">کدوم گوشه‌ی ایران رو دیدی؟</h2><p>استان یا شهرستان‌هایی که سفر کردی رو روشن کن.</p>
-      <div class="iran-progress"><span>استان‌های ثبت‌شده</span><b><span id="iran-count-modal">۴</span> از ۳۱</b><div class="progress-track"><i id="iran-progress-bar"></i></div></div>
+      <button type="button" class="province-recommend-trigger" id="province-recommend-trigger">✦ پیشنهاد راهیشو برای استان انتخاب‌شده</button><div class="iran-progress"><span>استان‌های ثبت‌شده</span><b><span id="iran-count-modal">۴</span> از ۳۱</b><div class="progress-track"><i id="iran-progress-bar"></i></div></div>
       <div class="province-grid" id="province-grid"></div>
       <div class="city-panel" id="city-panel"><div class="city-panel-title">شهرستان‌های <b id="city-province-name">تهران</b><span>برای انتخاب بزن</span></div><div class="city-list" id="city-list"></div></div>
       <div class="modal-actions"><span class="selected-note">انتخاب‌ها خودکار ذخیره می‌شوند</span><button class="primary-button" data-close="iran-modal">انجام شد <span>✓</span></button></div>

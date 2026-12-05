@@ -25,6 +25,9 @@ window.RAHISHO_UPCOMING_TRIPS=upcomingTrips;
 let state;
 try { state = JSON.parse(localStorage.getItem('rahisho-map-state')) || initial; } catch { state = structuredClone(initial); }
 state.countries=(state.countries||[]).map(id=>iso2to3[id]||id);
+state.provinces=Array.isArray(state.provinces)?state.provinces:[];
+state.cities=state.cities||{};
+Object.entries(state.cities).forEach(([province,names])=>{if(Array.isArray(names)&&names.length&&!state.provinces.includes(province))state.provinces.push(province)});
 let pickedCountry = null;
 let currentProvince = 'تهران';
 let toastTimer;
@@ -59,6 +62,21 @@ function renderCountries(filter=''){
 function renderProvinceButtons(){
   const grid=$('#province-grid');grid.innerHTML='';
   provinceData.forEach(([name])=>{const button=document.createElement('button');button.type='button';button.className='province-chip'+(state.provinces.includes(name)?' active':'');button.textContent=name;button.addEventListener('click',()=>{selectProvince(name);focusIranProvince(name)});grid.append(button)});
+}
+
+function openProvinceRecommendations(){
+  const province=currentProvince||focusedProvince||'اصفهان';
+  const samples=[
+    {icon:'🍽️',type:'رستوران و کافه',name:`کافه‌ها و رستوران‌های منتخب ${province}`,desc:'پیشنهادهایی برای چشیدن غذاهای محلی و پیدا کردن کافه‌های خوش‌فضا.',kind:'google'},
+    {icon:'✦',type:'جاذبه خاص',name:`جاهای کمترشناخته‌شده ${province}`,desc:'لوکیشن‌های خاص، طبیعت بکر و تجربه‌هایی فراتر از مسیرهای معمول.',kind:'google'},
+    {icon:'🧭',type:'راهنمای محلی',name:`راهنمایان محلی ${province}`,desc:'همراهی با افراد آشنا به منطقه برای تجربه‌ای امن‌تر و عمیق‌تر.',kind:'internal'},
+    {icon:'🏂',type:'مربی و تجربه ورزشی',name:`مربی‌ها و تجربه‌های ورزشی ${province}`,desc:'تجربه‌های متناسب با طبیعت و ظرفیت‌های ورزشی این استان.',kind:'internal'},
+    {icon:'⛺',type:'اقامت و کمپینگ',name:`اقامتگاه‌ها و کمپ‌های ${province}`,desc:'اقامتگاه‌های بوم‌گردی، کمپ‌ها و گزینه‌های اقامت نزدیک طبیعت.',kind:'google'}
+  ];
+  let modal=document.getElementById('province-recommend-modal');
+  if(!modal){modal=document.createElement('div');modal.id='province-recommend-modal';modal.className='modal-backdrop';document.body.append(modal)}
+  modal.innerHTML=`<section class="modal province-recommend-modal" role="dialog" aria-modal="true"><button class="modal-close" data-close="province-recommend-modal" aria-label="بستن">×</button><span class="modal-kicker">انتخاب راهیشو برای تو</span><h2>پیشنهادهای ${province}</h2><p>چند ایده برای کشف بهتر این استان؛ این موارد در نسخه‌ی آزمایشی نمونه هستند.</p><div class="recommendation-list">${samples.map((x,i)=>`<a class="recommendation-item" href="${x.kind==='google'?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name):'#'}" ${x.kind==='google'?'target="_blank" rel="noopener"':'data-local-service="'+i+'"'}><span class="recommendation-icon">${x.icon}</span><span><small>${x.type}</small><b>${x.name}</b><em>${x.desc}</em></span><i>←</i></a>`).join('')}</div></section>`;
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
 function currentCounties(){return (IRAN_DATA.counties&&IRAN_DATA.counties[currentProvince])||[]}
 function renderCityList(){
@@ -160,7 +178,7 @@ function buildIranSvg(host){
   const view=host.parentElement;
   if(!view.querySelector('.iran-focus-bar')){
     const bar=document.createElement('div');bar.className='iran-focus-bar';bar.hidden=true;
-    bar.innerHTML='<button type="button" class="iran-back">‹ همه‌ی ایران</button><span class="iran-focus-name"><b></b><i></i></span><button type="button" class="iran-list-btn">فهرست</button>';
+    bar.innerHTML='<button type="button" class="iran-back">‹ همه‌ی ایران</button><span class="iran-focus-name"><b></b><i></i></span><button type="button" class="iran-list-btn">امکانات</button>';
     view.append(bar);
     bar.querySelector('.iran-back').addEventListener('click',resetIranView);
     bar.querySelector('.iran-list-btn').addEventListener('click',()=>{renderCityList();renderProvinceButtons();openModal('iran-modal')});
@@ -270,6 +288,7 @@ function attachIranGestures(svg){
 }
 function openTrip(id){const trip=upcomingTrips.find(item=>item.id===id);if(!trip)return;$('#trip-title').textContent=trip.title;$('#trip-destination').textContent=trip.destination;$('#trip-dates').textContent=trip.date;$('#trip-summary').textContent=trip.summary;$('#trip-description').textContent=trip.description;openModal('trip-modal')}
 $$('[data-trip]').forEach(card=>{const activate=()=>openTrip(card.dataset.trip);card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
+document.addEventListener('click',e=>{if(e.target.closest('#province-recommend-trigger'))openProvinceRecommendations()});
 $('#iran-zoom-in').addEventListener('click',()=>zoomIranBy(1.5));$('#iran-zoom-out').addEventListener('click',()=>zoomIranBy(1/1.5));$('#iran-zoom-reset').addEventListener('click',resetIranView);
 function setMapView(view){
   $$('.map-tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
@@ -281,8 +300,15 @@ $('#globe-wrap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')
 $('#add-country').addEventListener('click',()=>openModal('country-modal'));
 $('#confirm-country').addEventListener('click',()=>{if(!pickedCountry)return;const selected=pickedCountry,c=countries.find(item=>item.id===selected);state.countries.push(selected);save();document.dispatchEvent(new CustomEvent('rahisho:country-confirmed',{detail:{id:selected}}));closeModal('country-modal');showToast(`${c?.flag||'🌍'} ${c?.name||selected} به نقشه‌ات اضافه شد`);pickedCountry=null});
 $('#country-search').addEventListener('input',e=>renderCountries(e.target.value));
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close="province-recommend-modal"]');
+  if(c){const m=document.getElementById('province-recommend-modal');m?.classList.remove('open');m?.setAttribute('aria-hidden','true');if(!$('.modal-backdrop.open'))document.body.style.overflow='';return}
+  const service=e.target.closest('[data-local-service]');
+  if(service){e.preventDefault();const title=service.querySelector('b')?.textContent||'خدمات محلی';let m=document.getElementById('local-service-modal');if(!m){m=document.createElement('div');m.id='local-service-modal';m.className='modal-backdrop';document.body.append(m)}m.innerHTML=`<section class="modal" role="dialog" aria-modal="true"><button class="modal-close" data-close="local-service-modal" aria-label="بستن">×</button><span class="modal-kicker">خدمات محلی راهیشو</span><h2>${title}</h2><p>پروفایل نمونه‌ی ارائه‌دهنده‌ی خدمات در این استان. در نسخه‌ی نهایی، معرفی، سوابق، راه‌های ارتباطی و امکان درخواست همکاری یا رزرو در این صفحه نمایش داده می‌شود.</p><div class="equipment-contact"><a href="tel:۰۹۱۲۱۲۳۴۵۶۷">☎ تماس نمونه</a><a href="#">✉ ارسال درخواست</a></div></section>`;m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+});
 $$('[data-close]').forEach(button=>button.addEventListener('click',()=>closeModal(button.dataset.close)));
 $$('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal(backdrop.id)}));
+document.addEventListener('click',e=>{if(e.target.id==='province-recommend-modal'||e.target.id==='local-service-modal'){e.target.classList.remove('open');e.target.setAttribute('aria-hidden','true');if(!$('.modal-backdrop.open'))document.body.style.overflow=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal-backdrop.open').forEach(el=>closeModal(el.id))});
 $('#zoom-iran').addEventListener('click',()=>{setMapView('iran');renderProvinceButtons();renderCityList()});
 $$('.map-tab').forEach(button=>button.addEventListener('click',()=>setMapView(button.dataset.view)));

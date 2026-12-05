@@ -20,7 +20,7 @@ const avatar=(id,size='')=>{const k=Object.keys(PEOPLE).indexOf(id);return `<spa
 const EV_ICON={transport:['✈️','#3b2f12'],stay:['🏠','#17332c'],food:['🍽️','#3a1d1d'],tour:['🚩','#1d2547'],fun:['🛶','#15313a']};
 const CAT={transport:['حمل‌ونقل','🚗','#3b2f12'],stay:['اقامت','🏠','#17332c'],food:['خوراک و نوشیدنی','🍽️','#3a1d1d'],fun:['سرگرمی','🎉','#2a2340']};
 const TRIPS=[
-{id:'qeshm',title:'قشم؛ جزیره‌ی نقره‌ای',place:'قشم، هرمزگان',dates:'۱۲ تا ۱۵ آذر ۱۴۰۵',short:'۱۲ – ۱۵ آذر',left:12,emoji:'🏝️',cover:'linear-gradient(160deg,#0f4c5c,#1b2f55 60%,#0b1325)',members:['me','f1','f2','f3','f5','f7'],cap:8,
+{id:'qeshm',status:'upcoming',title:'قشم؛ جزیره‌ی نقره‌ای',place:'قشم، هرمزگان',dates:'۱۲ تا ۱۵ آذر ۱۴۰۵',short:'۱۲ – ۱۵ آذر',left:12,emoji:'🏝️',cover:'linear-gradient(160deg,#0f4c5c,#1b2f55 60%,#0b1325)',members:['me','f1','f2','f3','f5','f7'],cap:8,
  groups:[{city:'تهران',ev:[
   {d:'پنجشنبه · ۱۲ آذر',t:'۰۶:۳۰',ty:'transport',title:'پرواز تهران ← قشم',loc:'فرودگاه مهرآباد، ترمینال ۴',go:6,note:'یک ساعت و نیم قبل از پرواز در فرودگاه باشید. بار مجاز هر نفر ۲۰ کیلوگرم است.'}]},
  {city:'قشم',ev:[
@@ -42,7 +42,7 @@ const TRIPS=[
  list:[['مدارک و ضروریات',[['کارت ملی و کارت بانکی',1],['بلیت و رزروها (روی گوشی)',1],['پول نقد برای روستاها',0],['شارژر و پاوربانک',0],['داروهای شخصی',0]]],
   ['لباس و وسایل شخصی',[['لباس راحت و کفش پیاده‌روی',0],['کلاه و عینک آفتابی',1],['کرم ضدآفتاب',0],['لباس گرم برای شب',0],['مایو یا لباس مناسب دریا',0]]],
   ['بهداشت و سلامت',[['ماسک و ضدعفونی‌کننده',0],['قرص ضدتهوع برای قایق',0],['حوله و وسایل بهداشتی',0]]]]},
-{id:'yazd',title:'یزد؛ شهر بادگیرها و ریگ زرین',place:'یزد',dates:'۲۶ تا ۲۹ آذر ۱۴۰۵',short:'۲۶ – ۲۹ آذر',left:26,emoji:'🕌',cover:'linear-gradient(160deg,#6b3f12,#3a2a4f 60%,#0b1325)',members:['me','f2','f4','f6'],cap:10,
+{id:'yazd',status:'registered',title:'یزد؛ شهر بادگیرها و ریگ زرین',place:'یزد',dates:'۲۶ تا ۲۹ آذر ۱۴۰۵',short:'۲۶ – ۲۹ آذر',left:26,emoji:'🕌',cover:'linear-gradient(160deg,#6b3f12,#3a2a4f 60%,#0b1325)',members:['me','f2','f4','f6'],cap:10,
  groups:[{city:'یزد',ev:[
   {d:'پنجشنبه · ۲۶ آذر',t:'۰۷:۰۰',ty:'transport',title:'حرکت با اتوبوس VIP از تهران',loc:'ترمینال جنوب، تهران',go:4,note:'اتوبوس ساعت ۶:۴۵ شروع به سوار کردن می‌کند.'},
   {d:'پنجشنبه · ۲۶ آذر',t:'۱۶:۰۰',ty:'stay',title:'تحویل هتل سنتی',loc:'بافت تاریخی یزد',go:4,note:'هتل در پیاده‌روی نزدیک مسجد جامع است.'},
@@ -54,7 +54,7 @@ const TRIPS=[
   {d:'۲۵ آبان',t:'بلیت اتوبوس VIP',cat:'transport',total:4800000,payer:'me',w:['me','f2','f4','f6']},
   {d:'۲۴ آبان',t:'راهنمای محلی بافت تاریخی',cat:'fun',total:2000000,payer:'f2',w:['me','f2','f4','f6']}],
  list:[['مدارک و ضروریات',[['کارت ملی',1],['بلیت اتوبوس',0],['شارژر و پاوربانک',0]]],['لباس و وسایل شخصی',[['لباس گرم برای شب‌های کویر',0],['کفش راحت',0],['شال یا کلاه',0]]]]},
-{id:'shiraz',title:'شیراز؛ حافظیه تا تخت‌جمشید',place:'شیراز، فارس',dates:'۱۷ تا ۲۰ دی ۱۴۰۵',short:'۱۷ – ۲۰ دی',left:47,emoji:'🌹',cover:'linear-gradient(160deg,#5b1f3d,#2a2a55 60%,#0b1325)',members:['f3','f4','f1'],cap:12,
+{id:'shiraz',status:'past',title:'شیراز؛ حافظیه تا تخت‌جمشید',place:'شیراز، فارس',dates:'۱۷ تا ۲۰ مهر ۱۴۰۵',short:'۱۷ – ۲۰ مهر',left:0,emoji:'🌹',cover:'linear-gradient(160deg,#5b1f3d,#2a2a55 60%,#0b1325)',members:['f3','f4','f1'],cap:12,
  groups:[{city:'شیراز',ev:[
   {d:'پنجشنبه · ۱۷ دی',t:'۰۸:۰۰',ty:'transport',title:'پرواز تهران ← شیراز',loc:'فرودگاه مهرآباد',go:3,note:''},
   {d:'پنجشنبه · ۱۷ دی',t:'۱۷:۰۰',ty:'tour',title:'آرامگاه حافظ؛ حافظیه',loc:'حافظیه، شیراز',go:3,note:'فال حافظ هم می‌گیریم.'},
@@ -66,6 +66,7 @@ const TRIPS=[
   {d:'۲۷ آبان',t:'بلیت هواپیما',cat:'transport',total:9000000,payer:'f3',w:['me','f3','f4']}],
  list:[['مدارک و ضروریات',[['کارت ملی',0],['بلیت هواپیما',0],['شارژر و پاوربانک',0]]],['لباس و وسایل شخصی',[['لباس گرم برای زمستان',0],['کفش راحت',0]]]]}];
 const TRIP=id=>TRIPS.find(t=>t.id===id);
+ const visibleTrips=()=>tripFilter==='past'?TRIPS.filter(t=>t.status==='past'):tripFilter==='registered'?TRIPS.filter(t=>isReg(t)):tripFilter==='invites'?[]:TRIPS.filter(t=>t.status!=='past');
 const isReg=t=>!!S.registered[t.id];
 
 /* ---------- costs ---------- */
@@ -79,40 +80,42 @@ const myShare=e=>e.w.includes('me')?e.total/e.w.length:0;
 function lists(t){if(!S.lists[t.id])S.lists[t.id]=t.list.map((l,i)=>({id:'l'+i,name:l[0],open:i===0,items:l[1].map(x=>({t:x[0],done:!!x[1]}))}));return S.lists[t.id]}
 
 /* ---------- state & shell ---------- */
-let page='home',detail=null,tab='events',friendFilter='friends',friendQuery='',searchOpen=false;
+let page='home',detail=null,tab='events',friendFilter='friends',friendQuery='',searchOpen=false,tripFilter='upcoming',equipmentMode='sell',equipmentDetail=null;
 const root=()=>$('#page-'+(page==='journeys'?'journeys':'community'));
 function show(p){
   if(p==='profile'){toast('پروفایل به‌زودی در راهیشو اضافه می‌شود');return}
   page=p;$('#home').hidden=p!=='home';$('#page-journeys').hidden=p!=='journeys';$('#page-community').hidden=p!=='community';
   $$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
-  if(p==='journeys'){detail=null;renderTrips()}if(p==='community')renderFriends();
+  if(p==='journeys'){detail=null;renderTrips()}if(p==='community'){equipmentDetail=null;renderEquipment()}
   window.scrollTo({top:0});
 }
 const hero=(eyebrow,title,right='')=>`<header class="page-hero"><div class="hero-top"><div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1></div><div class="hero-actions">${right}</div></div>`;
 
 /* ---------- trips list ---------- */
 function renderTrips(){
-  const el=$('#page-journeys');
-  if(detail)return renderDetail(el);
-  const reg=TRIPS.filter(isReg).length;
-  el.innerHTML=`<div class="page-inner">${hero('شنبه · ۳۰ آبان','سفرهای من',`<button class="round-btn" data-act="search" aria-label="جست‌وجو">⌕</button><button class="round-btn has-dot" data-act="bell" aria-label="اعلان‌ها">🔔</button>`)}
-   <div class="count-tiles">
-    <div class="tile"><b>${F(3)}</b><span>سفرهای رفته</span></div><div class="tile"><b>${F(TRIPS.length)}</b><span>پیش رو</span></div>
-    <div class="tile"><b>${F(1)}</b><span>دعوت‌ها</span></div><div class="tile"><b>${F(reg)}</b><span>ثبت‌نام‌شده</span></div></div></header>
-   <div class="sec-row"><h2>سفرهای پیش رو</h2><span>${F(TRIPS.length)} سفر</span></div>
-   <div class="trip-list swipe-list" id="trip-swipe-list">${renderSwipeDeck()}</div>
-   <button class="fab" id="fab-trip"><span>＋</span> سفر شخصی</button></div>`;
-  bindSwipeDeck();
-}
+   const el=$('#page-journeys');
+   if(detail)return renderDetail(el);
+   const reg=TRIPS.filter(isReg).length, past=TRIPS.filter(t=>t.status==='past').length, upcoming=TRIPS.filter(t=>t.status!=='past').length;
+   const labels={past:'سفرهای رفته',upcoming:'پیش‌رو',registered:'ثبت‌نام‌شده',invites:'دعوت‌ها'};
+   const selected=visibleTrips();
+   el.innerHTML=`<div class="page-inner">${hero('شنبه · ۳۰ آبان','برنامه‌ها',`<button class="round-btn" data-act="search" aria-label="جست‌وجو">⌕</button><button class="round-btn has-dot" data-act="bell" aria-label="اعلان‌ها">🔔</button>`)}
+    <div class="count-tiles">
+     <button class="tile ${tripFilter==='past'?'on':''}" data-jfilter="past"><b>${F(past)}</b><span>سفرهای رفته</span></button><button class="tile ${tripFilter==='upcoming'?'on':''}" data-jfilter="upcoming"><b>${F(upcoming)}</b><span>پیش‌رو</span></button>
+     <button class="tile ${tripFilter==='invites'?'on':''}" data-jfilter="invites"><b>${F(1)}</b><span>دعوت‌ها</span></button><button class="tile ${tripFilter==='registered'?'on':''}" data-jfilter="registered"><b>${F(reg)}</b><span>ثبت‌نام‌شده</span></button></div></header>
+    <div class="sec-row"><h2>${labels[tripFilter]}</h2><span>${F(selected.length)} برنامه</span></div>
+    ${tripFilter==='invites'?`<article class="invite-card"><span class="invite-mark">✉</span><div><small>دعوت از طرف بهار حسینی</small><h3>کویر مرنجاب؛ شب زیر آسمان</h3><p>۲۲ تا ۲۴ آذر · سفر طبیعت‌گردی</p><div class="invite-actions"><button data-act="invite-accept">پذیرفتن دعوت</button><button data-act="invite-decline">رد دعوت</button></div></div></article>`:selected.length?`<div class="trip-list swipe-list" id="trip-swipe-list">${renderSwipeDeck()}</div>`:'<div class="empty">هنوز برنامه‌ای در این بخش نیست.</div>'}
+    <button class="fab" id="fab-trip"><span>＋</span> سفر شخصی</button></div>`;
+   if(selected.length)bindSwipeDeck();
+ }
 function renderSwipeDeck(){
  if(!TRIPS.length)return '';
  const count=TRIPS.length;
  const slots=[-1,0,1].map(offset=>{
-  const idx=(swipeIndex+offset+count)%count,t=TRIPS[idx],active=offset===0;
+  const idx=(swipeIndex+offset+count)%count,t=deckTrips[idx],active=offset===0;
   return `<article class="carousel-trip ${active?'is-active':offset<0?'is-prev':'is-next'}" style="--slot:${offset};--slot-x:${offset===0?'0%':offset<0?'-88%':'88%'}" data-carousel-index="${idx}" data-trip="${t.id}" tabindex="0" role="button" aria-label="جزئیات سفر ${t.title}">
    <div class="carousel-photo" style="background:${t.cover}">
     <span class="carousel-photo-glow"></span><span class="carousel-emoji">${t.emoji}</span>
-    <span class="carousel-days">${F(t.left)} روز تا سفر</span>
+    <span class="carousel-days">${t.status==='past'?'سفر انجام‌شده':`${F(t.left)} روز تا سفر`}</span>
     <span class="carousel-counter">${F(idx+1)} / ${F(count)}</span>
    </div>
    <div class="carousel-info">
@@ -120,7 +123,7 @@ function renderSwipeDeck(){
     <h3>${t.title}</h3><p class="carousel-place">⌖ ${t.place}</p>
     <div class="carousel-description">یک تجربه‌ی تازه برای کشف مقصدی متفاوت و ساختن خاطره‌های ماندگار.</div>
     <div class="carousel-details"><span>▣ ${t.short}</span><span>◉ ${F(t.members.length)} همسفر</span></div>
-    <div class="carousel-bottom"><span class="stack">${t.members.slice(0,3).map(m=>avatar(m,'sm')).join('')}${t.members.length>3?`<i>+${F(t.members.length-3)}</i>`:''}</span><span class="tbadge ${isReg(t)?'ok':''}">${isReg(t)?'✓ ثبت‌نام‌شده':'ثبت‌نام باز'}</span></div>
+    <div class="carousel-bottom"><span class="stack">${t.members.slice(0,3).map(m=>avatar(m,'sm')).join('')}${t.members.length>3?`<i>+${F(t.members.length-3)}</i>`:''}</span><span class="tbadge ${isReg(t)?'ok':''}">${t.status==='past'?'✓ سفر انجام‌شده':isReg(t)?'✓ ثبت‌نام‌شده':'ثبت‌نام باز'}</span></div>
    </div>
   </article>`;
  }).join('');
@@ -128,15 +131,15 @@ function renderSwipeDeck(){
 }
 function moveCarousel(direction){
  const list=$('#trip-swipe-list'),track=$('.carousel-track',list);
- if(!track||swipeBusy||TRIPS.length<2)return;
+ const deckTrips=visibleTrips();if(!track||swipeBusy||deckTrips.length<2)return;
  swipeBusy=true;
  const current=$('.carousel-trip.is-active',track);
  const next=$(direction>0?'.carousel-trip.is-next':'.carousel-trip.is-prev',track);
- if(!current||!next){swipeIndex=(swipeIndex+direction+TRIPS.length)%TRIPS.length;list.innerHTML=renderSwipeDeck();bindSwipeDeck();swipeBusy=false;return}
+ if(!current||!next){swipeIndex=(swipeIndex+direction+deckTrips.length)%deckTrips.length;list.innerHTML=renderSwipeDeck();bindSwipeDeck();swipeBusy=false;return}
  current.classList.remove('is-active');current.classList.add(direction>0?'is-leaving-left':'is-leaving-right');
  next.classList.remove(direction>0?'is-next':'is-prev');next.classList.add('is-active','is-entering');
  window.setTimeout(()=>{
-  swipeIndex=(swipeIndex+direction+TRIPS.length)%TRIPS.length;
+  swipeIndex=(swipeIndex+direction+deckTrips.length)%deckTrips.length;
   list.innerHTML=renderSwipeDeck();bindSwipeDeck();swipeBusy=false;
  },390);
 }
@@ -180,25 +183,23 @@ function tList(t){const L=lists(t);return L.map(l=>{const done=l.items.filter(i=
 function tChat(t){return `<div class="tg"><span class="tg-ic">✈</span><h3>گروه تلگرام سفر</h3><p>هماهنگی‌های لحظه‌ای، ساعت حرکت و عکس‌های سفر توی گروه تلگرام ${t.place.split('،')[0]} انجام می‌شود. برای ورود، دکمه‌ی زیر را بزن.</p>
  <a class="btn-y big" href="https://t.me/+RahishoSampleLink" target="_blank" rel="noopener">ورود به گروه تلگرام</a><small>این لینک نمونه است و در نسخه‌ی نهایی جایگزین می‌شود.</small></div>`}
 
-/* ---------- friends ---------- */
-const MY_CODE='RAH7KP';
-function renderFriends(){
-  const el=$('#page-community');const ids=Object.keys(PEOPLE).filter(i=>i!=='me');
-  const q=friendQuery.trim();let list=friendFilter==='friends'?ids:[];
-  if(q)list=list.filter(i=>PEOPLE[i].full.includes(q));
-  list.sort((a,b)=>PEOPLE[a].n.localeCompare(PEOPLE[b].n,'fa'));
-  const groups={};list.forEach(i=>{const l=PEOPLE[i].n[0]==='آ'?'ا':PEOPLE[i].n[0];(groups[l]=groups[l]||[]).push(i)});
-  el.innerHTML=`<div class="page-inner">${hero('حلقه‌ی تو','دوستان',`<button class="round-btn" data-act="fsearch" aria-label="جست‌وجو">⌕</button><button class="round-btn has-dot" data-act="bell" aria-label="اعلان‌ها">🔔</button>`)}
-   <div class="count-tiles two"><button class="tile ${friendFilter==='friends'?'on':''}" data-ff="friends"><b>${F(ids.length)}</b><span>دوست</span></button><button class="tile ${friendFilter==='req'?'on':''}" data-ff="req"><b>${F(0)}</b><span>درخواست</span></button></div>
-   <p class="filt"><i></i>${friendFilter==='friends'?'نمایش دوستان':'نمایش درخواست‌ها'}</p></header>
-   ${searchOpen?`<input class="fsearch" id="fsearch" placeholder="جست‌وجوی دوستان…" value="${q}" autofocus>`:''}
-   <div class="grp plain"><span>تو</span><i></i></div>
-   <article class="me-card"><span class="av lg" style="background:#F7D100">م</span><div><small>کد دعوت تو</small><b class="code">${MY_CODE}</b></div><button class="round-btn y" data-act="share" aria-label="اشتراک‌گذاری">➤</button><button class="round-btn y" data-act="copy" aria-label="کپی کد">⧉</button></article>
-   ${friendFilter==='req'?'<p class="empty">درخواست دوستی تازه‌ای نداری.</p>':Object.keys(groups).length?Object.keys(groups).map(l=>`<div class="grp"><span>${l}</span><i></i><b>${F(groups[l].length)}</b></div>`+groups[l].map(i=>`<article class="fr">${avatar(i,'lg')}<div><h4>${PEOPLE[i].full}</h4><p>${F(PEOPLE[i].trips)} سفر مشترک · ${PEOPLE[i].place}</p></div><button class="mini dots" data-act="fmenu" aria-label="گزینه‌ها">⋮</button></article>`).join('')).join(''):'<p class="empty">دوستی با این نام پیدا نشد.</p>'}
-   <button class="fab" id="fab-friend"><span>＋</span> افزودن دوست</button></div>`;
-  if(searchOpen){const s=$('#fsearch');s.focus();s.setSelectionRange(s.value.length,s.value.length)}
-}
-
+/* ---------- equipment marketplace ---------- */
+ const EQUIPMENT=[
+  {id:'peakstore',name:'قله‌پوش',kind:'sell',emoji:'🎒',tag:'تجهیزات کوهنوردی',desc:'تجهیزات فنی کوه‌نوردی، کفش ترکینگ، کوله و پوشاک لایه‌ای؛ مناسب برنامه‌های یک‌روزه تا صعودهای چندروزه.',products:'کفش کوه، کوله، باتوم، پوشاک فنی، چراغ پیشانی',phone:'۰۲۱-۸۸۲۲۱۰۱۰',instagram:'@gholepoosh',site:'https://example.com'},
+  {id:'campino',name:'کمپینو',kind:'sell',emoji:'⛺',tag:'کمپینگ و طبیعت‌گردی',desc:'انتخابی برای تجهیز سفرهای کمپینگ و طبیعت‌گردی با تنوعی از تجهیزات سبک و کاربردی.',products:'چادر، کیسه‌خواب، زیرانداز، ظروف کمپ، چراغ',phone:'۰۲۱-۸۸۳۳۲۰۲۰',instagram:'@campino',site:'https://example.com'},
+  {id:'snowland',name:'اسنو لند',kind:'sell',emoji:'🏂',tag:'ورزش‌های زمستانی',desc:'تجهیزات اسکی و اسنوبرد، پوشاک زمستانی و لوازم محافظتی برای پیست و برف‌گردی.',products:'اسکی، اسنوبرد، عینک، کلاه، دستکش',phone:'۰۲۱-۸۸۴۴۳۰۳۰',instagram:'@snowland',site:'https://example.com'},
+  {id:'rentcamp',name:'رنت‌کمپ',kind:'rent',emoji:'🏕️',tag:'اجاره تجهیزات کمپینگ',desc:'اجاره‌ی پک کامل کمپینگ برای سفرهای آخر هفته؛ مناسب افرادی که نمی‌خواهند تجهیزات را خریداری کنند.',products:'چادر، میز و صندلی، کیسه‌خواب، اجاق سفری',phone:'۰۹۱۲۱۲۳۴۵۶۷',instagram:'@rentcamp',site:'https://example.com'},
+  {id:'outdoorbox',name:'آوت‌دور باکس',kind:'rent',emoji:'🧗',tag:'اجاره تجهیزات فنی',desc:'اجاره تجهیزات تخصصی برای برنامه‌های کوهستانی و ماجراجویی با امکان دریافت حضوری.',products:'کلنگ، کرامپون، هارنس، کلاه ایمنی، باتوم',phone:'۰۹۱۲۲۲۲۳۳۳۳',instagram:'@outdoorbox',site:'https://example.com'},
+  {id:'snowrent',name:'اسنو رنت',kind:'rent',emoji:'🎿',tag:'اجاره لوازم اسکی',desc:'پکیج اجاره تجهیزات اسکی و اسنوبرد برای استفاده روزانه و چندروزه در پیست.',products:'چوب اسکی، اسنوبرد، بوت، کلاه و عینک',phone:'۰۲۱-۲۶۷۷۰۰۰۰',instagram:'@snowrent',site:'https://example.com'}
+ ];
+ function renderEquipment(){
+  const el=$('#page-community'),items=EQUIPMENT.filter(x=>x.kind===equipmentMode);
+  if(equipmentDetail){const x=EQUIPMENT.find(v=>v.id===equipmentDetail);el.innerHTML=`<div class="page-inner">${hero('بازارچه‌ی راهیشو',x.name,`<button class="round-btn" data-equip-back>←</button>`)}<section class="equipment-detail"><div class="equipment-detail-visual">${x.emoji}</div><span class="eyebrow">${x.tag}</span><h2>${x.name}</h2><p>${x.desc}</p><div class="equipment-detail-block"><b>محصولات و خدمات</b><p>${x.products}</p></div><div class="equipment-contact"><a href="tel:${x.phone.replaceAll('‌','')}">☎ ${x.phone}</a><a href="https://instagram.com/${x.instagram.replace('@','')}" target="_blank" rel="noopener">◎ ${x.instagram}</a><a href="${x.site}" target="_blank" rel="noopener">↗ وب‌سایت</a></div><small>اطلاعات تماس و فروشگاه‌ها در این نسخه نمونه هستند.</small></section></div>`;return}
+  el.innerHTML=`<div class="page-inner">${hero('تجهیزات سفر و ماجراجویی','لوازم',`<button class="round-btn" data-act="bell" aria-label="اعلان‌ها">🔔</button>`)}
+   <div class="equipment-tabs"><button class="${equipmentMode==='sell'?'active':''}" data-equipment-mode="sell">فروش</button><button class="${equipmentMode==='rent'?'active':''}" data-equipment-mode="rent">اجاره</button></div>
+   <div class="sec-row"><h2>${equipmentMode==='sell'?'فروشگاه‌های پیشنهادی':'مراکز اجاره‌ی پیشنهادی'}</h2><span>${F(items.length)} فروشگاه</span></div>
+   <div class="equipment-grid">${items.map(x=>`<article class="equipment-card" data-equipment="${x.id}" tabindex="0" role="button"><div class="equipment-art">${x.emoji}<span>${x.kind==='sell'?'فروش':'اجاره'}</span></div><div class="equipment-copy"><small>${x.tag}</small><h3>${x.name}</h3><p>${x.desc}</p><div class="equipment-card-foot"><span>مشاهده‌ی فروشگاه</span><b>←</b></div></div></article>`).join('')}</div></div>`;
+ }
 /* ---------- modals (Pro / breakdown / add friend) ---------- */
 function ensureModal(id,html){let m=document.getElementById(id);if(!m){m=document.createElement('div');m.className='modal-backdrop';m.id=id;m.setAttribute('aria-hidden','true');document.body.append(m)}m.innerHTML=html;return m}
 function closeM(id){const el=document.getElementById(id);el.classList.remove('open');el.setAttribute('aria-hidden','true');document.body.style.overflow=''}
@@ -243,6 +244,8 @@ document.addEventListener('click',e=>{
   else if(act==='register'){S.registered[tr.id]=true;save();toast('ثبت‌نام تو در این سفر انجام شد');renderTrips()}
   else if(act==='breakdown')openBreakdown(tr);
   else if(act==='bell')toast('اعلان تازه‌ای نداری');
+   else if(act==='invite-accept'){toast('دعوت پذیرفته شد؛ این قابلیت در نسخه‌ی نمایشی است');tripFilter='registered';renderTrips()}
+   else if(act==='invite-decline'){toast('دعوت رد شد');tripFilter='invites';renderTrips()}
   else if(act==='search')toast('جست‌وجوی سفرها به‌زودی');
   else if(act==='fsearch'){searchOpen=!searchOpen;if(!searchOpen)friendQuery='';renderFriends()}
   else if(act==='fmenu')toast('گزینه‌های دوست به‌زودی');

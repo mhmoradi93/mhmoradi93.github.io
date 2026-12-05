@@ -219,3 +219,41 @@ button.tile{cursor:pointer}.tile.on{border-color:#F7D100;background:#F7D1001a}
  .carousel-details{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.carousel-trip,.carousel-trip.is-entering{transition:none!important;animation:none!important}}
+
+
+/* Rahisho V4: programs filters + equipment marketplace */
+.tile.on{border-color:var(--yellow,#f7d100);background:linear-gradient(145deg,#292a20,#172238)}
+.tile[data-jfilter]{cursor:pointer;text-align:right;color:inherit;font:inherit}
+.equipment-tabs{display:flex;gap:8px;margin:20px 0 24px;padding:5px;border:1px solid #293650;background:#0d1527;border-radius:16px;width:max-content;max-width:100%}
+.equipment-tabs button{border:0;border-radius:12px;padding:10px 28px;background:transparent;color:#9eabc4;font:inherit;cursor:pointer;min-width:110px}
+.equipment-tabs button.active{background:#f7d100;color:#171b28;font-weight:800;box-shadow:0 6px 20px #f7d10022}
+.equipment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.equipment-card{min-width:0;overflow:hidden;border:1px solid #293650;border-radius:22px;background:linear-gradient(155deg,#17243c,#10192c);cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.equipment-card:hover,.equipment-card:focus-visible{transform:translateY(-4px);border-color:#f7d100;box-shadow:0 16px 35px #0005;outline:none}
+.equipment-art{height:150px;display:grid;place-items:center;position:relative;font-size:64px;background:radial-gradient(circle at 50% 40%,#31496a,#17283f 65%,#10192c)}
+.equipment-art span{position:absolute;top:12px;right:12px;border:1px solid #f7d10066;background:#292819;color:#f7d100;border-radius:30px;padding:5px 12px;font-size:11px}
+.equipment-copy{padding:16px}
+.equipment-copy>small{color:#f7d100;font-size:11px}
+.equipment-copy h3{margin:7px 0;font-size:18px;color:#f4f6fb}
+.equipment-copy p{margin:0;color:#9aa8c0;font-size:12px;line-height:2;min-height:72px}
+.equipment-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #293650;color:#f7d100;font-size:12px}
+.equipment-detail{border:1px solid #293650;border-radius:24px;padding:24px;background:linear-gradient(155deg,#17243c,#10192c);max-width:680px}
+.equipment-detail-visual{height:180px;border-radius:18px;display:grid;place-items:center;font-size:86px;background:radial-gradient(circle,#31496a,#17283f 65%,#10192c);margin-bottom:20px}
+.equipment-detail h2{margin:8px 0;color:#fff}.equipment-detail>p,.equipment-detail-block p{color:#aab6cb;line-height:2}
+.equipment-detail-block{border:1px solid #293650;background:#0e1729;border-radius:16px;padding:14px;margin:18px 0}
+.equipment-contact{display:flex;flex-wrap:wrap;gap:10px}.equipment-contact a{color:#f7d100;text-decoration:none;border:1px solid #39465f;border-radius:12px;padding:10px 14px;font-size:13px}
+.equipment-detail>small{display:block;color:#8190aa;margin-top:16px}
+@media(max-width:600px){
+ .equipment-grid{grid-template-columns:1fr;gap:12px}
+ .equipment-art{height:125px}
+ .equipment-copy p{min-height:0}
+ .equipment-tabs{width:100%}.equipment-tabs button{flex:1;min-width:0}
+ .equipment-detail{padding:16px}
+ .equipment-contact{display:grid;grid-template-columns:1fr}
+ .count-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.invite-card{display:flex;gap:15px;align-items:flex-start;margin-top:18px;padding:20px;border:1px solid #d5b90066;border-radius:20px;background:linear-gradient(130deg,#282616,#152139)}
+.invite-mark{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:15px;background:#f7d100;color:#172033;font-size:23px}
+.invite-card small{color:#f7d100}.invite-card h3{margin:6px 0;color:#f4f6fb}.invite-card p{margin:0;color:#9eabc4;font-size:12px}
+.invite-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.invite-actions button{border:1px solid #46536c;border-radius:11px;padding:9px 13px;background:#17243c;color:#e8edf7;font:inherit;font-size:12px;cursor:pointer}.invite-actions button:first-child{background:#f7d100;border-color:#f7d100;color:#172033;font-weight:800}
