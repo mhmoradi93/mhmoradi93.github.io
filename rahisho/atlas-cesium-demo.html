@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#101c2d" />
+<title>اطلس راهیشو</title>
+<link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css">
+<style>
+:root{--navy:#101c2d;--navy2:#17283d;--orange:#f28c28;--cream:#f6f0e5;--muted:#a9b5c3;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy);font-family:Vazirmatn,Tahoma,Arial,sans-serif;color:#fff}
+#cesiumContainer{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#29445a 0%,#12263a 50%,#081321 100%)}
+.cesium-viewer,.cesium-widget,.cesium-widget canvas{width:100%;height:100%}.cesium-viewer-bottom,.cesium-viewer-toolbar{display:none!important}.cesium-widget-credits{display:none!important}
+.topbar{position:absolute;z-index:5;top:14px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;gap:12px}
+.brand,.top-actions{pointer-events:auto;background:rgba(12,25,41,.82);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:18px;padding:10px 14px;box-shadow:0 8px 30px #0003}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.logo{color:var(--orange);font-size:25px;line-height:1}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+.top-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);background:#ffffff0b;color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}.pill.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.heading{position:absolute;z-index:4;top:82px;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 12px #0008}.heading h1{font-size:21px;margin:0 0 7px}.heading p{font-size:12px;color:#d5dde5;margin:0}
+.hint{position:absolute;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0c1929d9;border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:11px;color:#dbe4ed;pointer-events:none}
+.panel{position:absolute;z-index:6;top:50%;right:16px;transform:translateY(-50%);width:270px;max-width:calc(100vw - 32px);background:rgba(12,25,41,.9);border:1px solid var(--line);backdrop-filter:blur(18px);border-radius:22px;padding:16px;box-shadow:0 16px 50px #0005;transition:.22s ease}
+.panel.hidden{opacity:0;pointer-events:none;transform:translate(12px,-50%)}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panel h2{font-size:18px;margin:0}.close{background:none;border:0;color:#aab8c7;font-size:22px;cursor:pointer}.country-code{color:var(--orange);font-size:11px;letter-spacing:1px;margin-top:4px}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.stat{background:#ffffff0a;border:1px solid var(--line);border-radius:13px;padding:10px}.stat b{display:block;font-size:18px}.stat span{font-size:10px;color:var(--muted)}.actions{display:grid;gap:8px}.action{width:100%;border:0;border-radius:13px;padding:11px 12px;font:inherit;font-size:12px;cursor:pointer;color:#fff;background:#263d55}.action.orange{background:var(--orange)}.action.teal{background:#287d78}.action:disabled{opacity:.45;cursor:not-allowed}.note{font-size:10px;line-height:1.8;color:#9eacba;margin:12px 0 0}
+.layers{position:absolute;z-index:5;left:16px;top:50%;transform:translateY(-50%);display:grid;gap:8px}.layerbtn{width:44px;height:44px;border-radius:15px;border:1px solid var(--line);background:#0c1929d9;color:white;font-size:17px;cursor:pointer;backdrop-filter:blur(10px)}.layerbtn.active{border-color:var(--orange);color:var(--orange);box-shadow:0 0 0 2px #f28c2822}
+.legend{position:absolute;z-index:4;left:16px;bottom:18px;background:#0c1929d9;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:10px;color:#d5dde5;display:flex;gap:12px;align-items:center}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}.dot.personal{background:#f28c28}.dot.official{background:#54c6b7}
+.loading{position:absolute;z-index:10;inset:0;display:grid;place-items:center;background:#0b1727;color:white;text-align:center;padding:24px}.loading.hide{display:none}.loaderbox{max-width:320px}.spinner{width:34px;height:34px;border:3px solid #ffffff30;border-top-color:var(--orange);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 15px}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:650px){.topbar{top:9px;left:9px;right:9px}.brand{padding:8px 10px;font-size:12px}.brand small{font-size:9px}.logo{font-size:21px}.top-actions{padding:7px;gap:5px}.pill{font-size:10px;padding:7px 9px}.heading{top:76px}.heading h1{font-size:18px}.heading p{font-size:10px}.panel{top:auto;bottom:65px;right:10px;left:10px;width:auto;max-width:none;transform:none;padding:13px;border-radius:18px}.panel.hidden{transform:translateY(12px)}.panel h2{font-size:16px}.statgrid{margin:9px 0}.stat{padding:7px}.stat b{font-size:16px}.actions{grid-template-columns:1fr 1fr}.action{font-size:10px;padding:10px 6px}.note{margin-top:7px}.layers{left:9px;top:48%;gap:6px}.layerbtn{width:38px;height:38px;border-radius:12px}.legend{left:9px;bottom:10px;font-size:9px;padding:8px}.hint{bottom:12px;font-size:9px;max-width:calc(100vw - 120px);overflow:hidden;text-overflow:ellipsis}}
+</style>
+</head>
+<body>
+<div id="cesiumContainer"></div>
+<div class="loading" id="loading"><div class="loaderbox"><div class="spinner"></div><b>در حال آماده‌سازی اطلس راهیشو…</b><p style="font-size:12px;color:#a9b5c3;line-height:1.8">برای بارگذاری کره و مرز کشورها، اتصال اینترنت لازم است.</p></div></div>
+<div class="topbar"><div class="brand"><span class="logo">△△</span><div>راهیشو<small>اطلس تعاملی جهان · نسخه آزمایشی</small></div></div><div class="top-actions"><button class="pill active" id="worldBtn">جهان</button><button class="pill" id="iranBtn">ایران</button></div></div>
+<div class="heading"><h1>اطلس سفر</h1><p>کشورها را لمس کن و سفرهایت را روی نقشه ثبت کن</p></div>
+<div class="layers"><button class="layerbtn active" id="personalToggle" title="بازدیدهای شخصی">●</button><button class="layerbtn active" id="officialToggle" title="بازدیدهای رسمی">◆</button><button class="layerbtn" id="homeView" title="نمای اولیه">⌂</button></div>
+<div class="legend"><span><i class="dot personal"></i>شخصی</span><span><i class="dot official"></i>رسمی راهیشو</span></div>
+<div class="hint">برای چرخش بکش · برای انتخاب کشور لمس کن · برای زوم دو انگشت</div>
+<aside class="panel hidden" id="countryPanel"><div class="panel-head"><div><h2 id="countryName">کشور</h2><div class="country-code" id="countryCode">---</div></div><button class="close" id="closePanel">×</button></div><div class="statgrid"><div class="stat"><b id="personalCount">۰</b><span>بازدید شخصی آزمایشی</span></div><div class="stat"><b id="officialCount">۰</b><span>بازدید رسمی آزمایشی</span></div></div><div class="actions"><button class="action orange" id="addPersonal">＋ ثبت بازدید شخصی</button><button class="action teal" id="addOfficial">＋ ثبت بازدید رسمی</button><button class="action" id="clearVisits">پاک‌کردن وضعیت آزمایشی</button></div><p class="note">این تغییرات فقط در همین دموی مرورگر نگهداری می‌شوند و به سرور یا حساب کاربری ارسال نمی‌شوند.</p></aside>
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
+<script>
+(async function(){
+ const loading=document.getElementById('loading');
+ const palette=['#e9b77d','#a9c5a5','#e7d59b','#d99b82','#91b8bd','#c7b1d5','#d7c8a9','#a8b8cf','#d8a9a0','#b9c9a0'];
+ const personal=new Set(['IRN','DEU']); const official=new Set(['FRA','ITA']);
+ let personalOn=true,officialOn=true,selected=null,geoSource=null;
+ const faDigits=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+ const viewer=new Cesium.Viewer('cesiumContainer',{
+   animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,
+   navigationHelpButton:false,infoBox:false,selectionIndicator:false,fullscreenButton:false,
+   baseLayer:false,terrainProvider:new Cesium.EllipsoidTerrainProvider(),
+   contextOptions:{webgl:{alpha:true,antialias:true,preserveDrawingBuffer:false}}
+ });
+ viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#0b1929');
+ viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#17334a');
+ viewer.scene.globe.showGroundAtmosphere=true; viewer.scene.globe.enableLighting=false;
+ viewer.scene.globe.depthTestAgainstTerrain=false;
+ viewer.scene.screenSpaceCameraController.minimumZoomDistance=650000;
+ viewer.scene.screenSpaceCameraController.maximumZoomDistance=40000000;
+ viewer.scene.requestRenderMode=true; viewer.scene.maximumRenderTimeChange=Infinity;
+ viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(15,18,23500000),orientation:{heading:0,pitch:-Cesium.Math.PI_OVER_TWO,roll:0}});
+ const panel=document.getElementById('countryPanel');
+ function getCode(e){const p=e.properties||{};for(const k of ['ADM0_A3','ISO_A3','SOV_A3','GU_A3']){if(p[k]){const v=p[k].getValue();if(v&&v!=='-99')return v}}return '---'}
+ function getName(e){const p=e.properties||{};for(const k of ['ADMIN','NAME','NAME_EN','FORMAL_EN'])if(p[k])return p[k].getValue();return 'کشور انتخاب‌شده'}
+ function hash(s){let h=0;for(let i=0;i<s.length;i++)h=((h<<5)-h)+s.charCodeAt(i)|0;return h}
+ function refreshStyles(){if(!geoSource)return;geoSource.entities.values.forEach(e=>{const code=getCode(e);let color=Cesium.Color.fromCssColorString(palette[Math.abs(hash(code))%palette.length]);if(personalOn&&personal.has(code))color=Cesium.Color.fromCssColorString('#f28c28');if(officialOn&&official.has(code))color=Cesium.Color.fromCssColorString('#54c6b7');if(selected&&getCode(selected)===code)color=Cesium.Color.fromCssColorString('#ff9b37');if(e.polygon){e.polygon.material=color.withAlpha(.88);e.polygon.outline=true;e.polygon.outlineColor=Cesium.Color.fromCssColorString('#f6e8ce').withAlpha(.72);e.polygon.outlineWidth=1;}});viewer.scene.requestRender()}
+ function updatePanel(e){selected=e;document.getElementById('countryName').textContent=getName(e);document.getElementById('countryCode').textContent='شناسه کشور: '+getCode(e);document.getElementById('personalCount').textContent=faDigits(personal.has(getCode(e))?1:0);document.getElementById('officialCount').textContent=faDigits(official.has(getCode(e))?1:0);panel.classList.remove('hidden');refreshStyles()}
+ function closePanel(){panel.classList.add('hidden');selected=null;refreshStyles()}
+ document.getElementById('closePanel').onclick=closePanel;
+ document.getElementById('addPersonal').onclick=()=>{if(!selected)return;personal.add(getCode(selected));updatePanel(selected)};
+ document.getElementById('addOfficial').onclick=()=>{if(!selected)return;official.add(getCode(selected));updatePanel(selected)};
+ document.getElementById('clearVisits').onclick=()=>{if(!selected)return;personal.delete(getCode(selected));official.delete(getCode(selected));updatePanel(selected)};
+ document.getElementById('personalToggle').onclick=e=>{personalOn=!personalOn;e.currentTarget.classList.toggle('active',personalOn);refreshStyles()};
+ document.getElementById('officialToggle').onclick=e=>{officialOn=!officialOn;e.currentTarget.classList.toggle('active',officialOn);refreshStyles()};
+ document.getElementById('homeView').onclick=()=>{closePanel();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(15,18,23500000),duration:1.2})};
+ document.getElementById('worldBtn').onclick=()=>{document.getElementById('worldBtn').classList.add('active');document.getElementById('iranBtn').classList.remove('active');closePanel();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(15,18,23500000),duration:1.2})};
+ document.getElementById('iranBtn').onclick=()=>{document.getElementById('iranBtn').classList.add('active');document.getElementById('worldBtn').classList.remove('active');viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(53,32,5200000),duration:1.2})};
+ const handler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+ handler.setInputAction(m=>{const picked=viewer.scene.pick(m.position);if(Cesium.defined(picked)&&picked.id&&picked.id.polygon){updatePanel(picked.id)}else closePanel()},Cesium.ScreenSpaceEventType.LEFT_CLICK);
+ try{
+   const url='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
+   geoSource=await Cesium.GeoJsonDataSource.load(url,{stroke:Cesium.Color.fromCssColorString('#f6e8ce'),strokeWidth:1,fill:Cesium.Color.fromCssColorString('#b9c9a0').withAlpha(.88)});
+   viewer.dataSources.add(geoSource);
+   geoSource.entities.values.forEach(e=>{if(e.polygon){const code=getCode(e);e.polygon.material=Cesium.Color.fromCssColorString(palette[Math.abs(hash(code))%palette.length]).withAlpha(.88);e.polygon.outline=true;e.polygon.outlineColor=Cesium.Color.fromCssColorString('#f6e8ce').withAlpha(.7);e.polygon.height=0}});
+   refreshStyles()
+ }catch(err){console.error(err);document.querySelector('.heading p').textContent='بارگذاری مرز کشورها انجام نشد؛ اتصال اینترنت را بررسی کن.'}
+ loading.classList.add('hide');viewer.scene.requestRender();
+ window.addEventListener('resize',()=>viewer.resize());
+})();
+</script>
+</body>
+</html>
