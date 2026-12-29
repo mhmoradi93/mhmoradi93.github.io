@@ -1,87 +1,227 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-<meta name="theme-color" content="#101c2d" />
-<title>اطلس راهیشو</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b2b">
+<title>اطلس سفر راهیشو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css">
 <style>
-:root{--navy:#101c2d;--navy2:#17283d;--orange:#f28c28;--cream:#f6f0e5;--muted:#a9b5c3;--line:rgba(255,255,255,.12)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy);font-family:Vazirmatn,Tahoma,Arial,sans-serif;color:#fff}
-#cesiumContainer{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#29445a 0%,#12263a 50%,#081321 100%)}
-.cesium-viewer,.cesium-widget,.cesium-widget canvas{width:100%;height:100%}.cesium-viewer-bottom,.cesium-viewer-toolbar{display:none!important}.cesium-widget-credits{display:none!important}
-.topbar{position:absolute;z-index:5;top:14px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;gap:12px}
-.brand,.top-actions{pointer-events:auto;background:rgba(12,25,41,.82);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:18px;padding:10px 14px;box-shadow:0 8px 30px #0003}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700}.logo{color:var(--orange);font-size:25px;line-height:1}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
-.top-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);background:#ffffff0b;color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}.pill.active{background:var(--orange);border-color:var(--orange);color:#fff}
-.heading{position:absolute;z-index:4;top:82px;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 12px #0008}.heading h1{font-size:21px;margin:0 0 7px}.heading p{font-size:12px;color:#d5dde5;margin:0}
-.hint{position:absolute;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0c1929d9;border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:11px;color:#dbe4ed;pointer-events:none}
-.panel{position:absolute;z-index:6;top:50%;right:16px;transform:translateY(-50%);width:270px;max-width:calc(100vw - 32px);background:rgba(12,25,41,.9);border:1px solid var(--line);backdrop-filter:blur(18px);border-radius:22px;padding:16px;box-shadow:0 16px 50px #0005;transition:.22s ease}
-.panel.hidden{opacity:0;pointer-events:none;transform:translate(12px,-50%)}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panel h2{font-size:18px;margin:0}.close{background:none;border:0;color:#aab8c7;font-size:22px;cursor:pointer}.country-code{color:var(--orange);font-size:11px;letter-spacing:1px;margin-top:4px}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.stat{background:#ffffff0a;border:1px solid var(--line);border-radius:13px;padding:10px}.stat b{display:block;font-size:18px}.stat span{font-size:10px;color:var(--muted)}.actions{display:grid;gap:8px}.action{width:100%;border:0;border-radius:13px;padding:11px 12px;font:inherit;font-size:12px;cursor:pointer;color:#fff;background:#263d55}.action.orange{background:var(--orange)}.action.teal{background:#287d78}.action:disabled{opacity:.45;cursor:not-allowed}.note{font-size:10px;line-height:1.8;color:#9eacba;margin:12px 0 0}
-.layers{position:absolute;z-index:5;left:16px;top:50%;transform:translateY(-50%);display:grid;gap:8px}.layerbtn{width:44px;height:44px;border-radius:15px;border:1px solid var(--line);background:#0c1929d9;color:white;font-size:17px;cursor:pointer;backdrop-filter:blur(10px)}.layerbtn.active{border-color:var(--orange);color:var(--orange);box-shadow:0 0 0 2px #f28c2822}
-.legend{position:absolute;z-index:4;left:16px;bottom:18px;background:#0c1929d9;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:10px;color:#d5dde5;display:flex;gap:12px;align-items:center}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}.dot.personal{background:#f28c28}.dot.official{background:#54c6b7}
-.loading{position:absolute;z-index:10;inset:0;display:grid;place-items:center;background:#0b1727;color:white;text-align:center;padding:24px}.loading.hide{display:none}.loaderbox{max-width:320px}.spinner{width:34px;height:34px;border:3px solid #ffffff30;border-top-color:var(--orange);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 15px}@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:650px){.topbar{top:9px;left:9px;right:9px}.brand{padding:8px 10px;font-size:12px}.brand small{font-size:9px}.logo{font-size:21px}.top-actions{padding:7px;gap:5px}.pill{font-size:10px;padding:7px 9px}.heading{top:76px}.heading h1{font-size:18px}.heading p{font-size:10px}.panel{top:auto;bottom:65px;right:10px;left:10px;width:auto;max-width:none;transform:none;padding:13px;border-radius:18px}.panel.hidden{transform:translateY(12px)}.panel h2{font-size:16px}.statgrid{margin:9px 0}.stat{padding:7px}.stat b{font-size:16px}.actions{grid-template-columns:1fr 1fr}.action{font-size:10px;padding:10px 6px}.note{margin-top:7px}.layers{left:9px;top:48%;gap:6px}.layerbtn{width:38px;height:38px;border-radius:12px}.legend{left:9px;bottom:10px;font-size:9px;padding:8px}.hint{bottom:12px;font-size:9px;max-width:calc(100vw - 120px);overflow:hidden;text-overflow:ellipsis}}
+:root{--navy:#0b1b2b;--navy2:#10263a;--panel:#10283beF;--orange:#f28c28;--cream:#f4ead5;--muted:#aebdca;--line:#ffffff20;--teal:#55c7b5}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy);color:#fff;font-family:Vazirmatn,Tahoma,sans-serif}
+#cesiumContainer{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#23465c 0%,#102b40 52%,#071421 100%)}
+.cesium-viewer,.cesium-widget,.cesium-widget canvas{width:100%;height:100%}
+.cesium-viewer-bottom,.cesium-viewer-toolbar,.cesium-widget-credits{display:none!important}
+.cesium-viewer{overflow:hidden}
+.topbar{position:absolute;z-index:5;top:14px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.brand,.switcher,.stats{background:rgba(9,25,40,.84);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 12px 34px #0003}
+.brand{pointer-events:auto;display:flex;align-items:center;gap:11px;border-radius:20px;padding:9px 16px}
+.logo{font-size:29px;line-height:1;color:var(--orange);letter-spacing:-8px;margin-left:7px}
+.brand strong{font-size:17px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:1px}
+.switcher{pointer-events:auto;display:flex;gap:5px;border-radius:999px;padding:5px}
+.switcher button{border:0;background:transparent;color:#d9e2e8;border-radius:999px;padding:9px 16px;font:inherit;font-size:12px;cursor:pointer}
+.switcher button.active{background:var(--orange);color:white;box-shadow:0 4px 14px #f28c2840}
+.heading{position:absolute;z-index:4;top:88px;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 14px #0009}
+.heading h1{font-size:23px;margin:0 0 5px;font-weight:800}.heading p{font-size:12px;color:#e1e9ed;margin:0}
+.map-tools{position:absolute;z-index:5;right:16px;top:50%;transform:translateY(-50%);display:grid;gap:8px}
+.tool{width:43px;height:43px;border-radius:15px;border:1px solid var(--line);background:#10263beF;color:#fff;font-size:19px;display:grid;place-items:center;cursor:pointer;box-shadow:0 7px 20px #0003}
+.tool.active{color:var(--orange);border-color:var(--orange);box-shadow:0 0 0 2px #f28c2826}
+.tool:active,.action:active{transform:scale(.97)}
+.legend{position:absolute;z-index:4;left:16px;top:50%;transform:translateY(-50%);display:grid;gap:9px;padding:12px 13px;border:1px solid var(--line);border-radius:16px;background:#0b1d30d9;backdrop-filter:blur(12px);font-size:10px;color:#e0e8ed}
+.legend span{display:flex;align-items:center;gap:7px}.swatch{width:10px;height:10px;border-radius:50%}.swatch.personal{background:var(--orange)}.swatch.official{background:var(--teal)}
+.stats{position:absolute;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,1fr);border-radius:20px;padding:11px 6px}
+.stat{text-align:center;padding:2px 8px;border-left:1px solid var(--line)}.stat:last-child{border-left:0}
+.stat .ico{font-size:19px;color:var(--orange);line-height:1.2}.stat b{display:block;font-size:18px;margin:3px 0 0}.stat small{font-size:10px;color:#c1ccd4}
+.hint{position:absolute;z-index:4;bottom:118px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;background:#0b1d30dc;border:1px solid var(--line);padding:9px 15px;border-radius:999px;font-size:10px;color:#e0e8ed;pointer-events:none}
+.panel{position:absolute;z-index:8;top:50%;left:16px;transform:translateY(-50%);width:280px;max-width:calc(100vw - 32px);background:rgba(10,28,44,.95);border:1px solid #ffffff27;backdrop-filter:blur(20px);border-radius:22px;padding:16px;box-shadow:0 18px 55px #0007;transition:opacity .2s,transform .2s}
+.panel.hidden{opacity:0;pointer-events:none;transform:translate(-12px,-50%)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.panel h2{font-size:18px;margin:0}.code{color:var(--orange);font-size:10px;margin-top:3px;direction:ltr;text-align:right}
+.close{border:0;background:#ffffff12;color:#dce5eb;border-radius:10px;width:30px;height:30px;font-size:20px;cursor:pointer}
+.panel-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.panel-stat{background:#ffffff0b;border:1px solid var(--line);border-radius:13px;padding:9px}.panel-stat b{display:block;font-size:17px}.panel-stat span{font-size:10px;color:var(--muted)}
+.actions{display:grid;gap:8px}.action{width:100%;border:0;border-radius:13px;padding:11px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;color:#fff;background:#29445b}
+.action.orange{background:var(--orange)}.action.teal{background:#247e78}.action.remove{background:#ffffff10;color:#d8e1e7;border:1px solid var(--line)}
+.note{font-size:10px;line-height:1.8;color:#9eafbc;margin:11px 0 0}
+.loading{position:absolute;z-index:20;inset:0;display:grid;place-items:center;background:#091827;color:white;text-align:center;padding:24px;transition:opacity .25s}
+.loading.hide{opacity:0;pointer-events:none}.loaderbox{max-width:320px}.spinner{width:35px;height:35px;border:3px solid #ffffff30;border-top-color:var(--orange);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 15px}@keyframes spin{to{transform:rotate(360deg)}}
+.error{font-size:11px;color:#ffcf9c;margin-top:10px}
+@media(max-width:650px){
+ .topbar{top:12px;left:10px;right:10px;align-items:flex-start}.brand{padding:8px 11px;border-radius:18px}.brand strong{font-size:14px}.brand small{font-size:9px}.logo{font-size:25px}
+ .switcher{padding:4px}.switcher button{padding:8px 12px;font-size:11px}
+ .heading{top:100px}.heading h1{font-size:21px}.heading p{font-size:11px}
+ .map-tools{right:10px;top:49%;gap:7px}.tool{width:40px;height:40px;border-radius:14px}
+ .legend{left:10px;top:auto;bottom:127px;transform:none;padding:8px 10px;font-size:9px;gap:6px}
+ .stats{bottom:12px;width:calc(100% - 20px);border-radius:17px;padding:9px 4px}.stat{padding:1px 5px}.stat .ico{font-size:16px}.stat b{font-size:16px}.stat small{font-size:9px}
+ .hint{bottom:91px;font-size:9px;padding:8px 12px}
+ .panel{top:auto;bottom:86px;left:10px;right:10px;width:auto;max-width:none;transform:none;padding:13px;border-radius:18px}
+ .panel.hidden{transform:translateY(12px)}.panel h2{font-size:16px}.panel-stats{margin:8px 0}.panel-stat{padding:7px}.actions{grid-template-columns:1fr 1fr}.action{font-size:10px;padding:10px 6px}.action.remove{grid-column:1/-1}.note{margin-top:7px}
+}
+@media(max-height:650px){.heading{top:70px}.stats{bottom:8px}.hint{bottom:82px}.map-tools{top:53%}}
 </style>
 </head>
 <body>
-<div id="cesiumContainer"></div>
-<div class="loading" id="loading"><div class="loaderbox"><div class="spinner"></div><b>در حال آماده‌سازی اطلس راهیشو…</b><p style="font-size:12px;color:#a9b5c3;line-height:1.8">برای بارگذاری کره و مرز کشورها، اتصال اینترنت لازم است.</p></div></div>
-<div class="topbar"><div class="brand"><span class="logo">△△</span><div>راهیشو<small>اطلس تعاملی جهان · نسخه آزمایشی</small></div></div><div class="top-actions"><button class="pill active" id="worldBtn">جهان</button><button class="pill" id="iranBtn">ایران</button></div></div>
-<div class="heading"><h1>اطلس سفر</h1><p>کشورها را لمس کن و سفرهایت را روی نقشه ثبت کن</p></div>
-<div class="layers"><button class="layerbtn active" id="personalToggle" title="بازدیدهای شخصی">●</button><button class="layerbtn active" id="officialToggle" title="بازدیدهای رسمی">◆</button><button class="layerbtn" id="homeView" title="نمای اولیه">⌂</button></div>
-<div class="legend"><span><i class="dot personal"></i>شخصی</span><span><i class="dot official"></i>رسمی راهیشو</span></div>
-<div class="hint">برای چرخش بکش · برای انتخاب کشور لمس کن · برای زوم دو انگشت</div>
-<aside class="panel hidden" id="countryPanel"><div class="panel-head"><div><h2 id="countryName">کشور</h2><div class="country-code" id="countryCode">---</div></div><button class="close" id="closePanel">×</button></div><div class="statgrid"><div class="stat"><b id="personalCount">۰</b><span>بازدید شخصی آزمایشی</span></div><div class="stat"><b id="officialCount">۰</b><span>بازدید رسمی آزمایشی</span></div></div><div class="actions"><button class="action orange" id="addPersonal">＋ ثبت بازدید شخصی</button><button class="action teal" id="addOfficial">＋ ثبت بازدید رسمی</button><button class="action" id="clearVisits">پاک‌کردن وضعیت آزمایشی</button></div><p class="note">این تغییرات فقط در همین دموی مرورگر نگهداری می‌شوند و به سرور یا حساب کاربری ارسال نمی‌شوند.</p></aside>
+<div id="cesiumContainer" aria-label="نقشه تعاملی جهان"></div>
+<div class="loading" id="loading"><div class="loaderbox"><div class="spinner"></div><b>در حال آماده‌سازی اطلس راهیشو…</b><p style="font-size:12px;color:#aebdca;line-height:1.9">در حال بارگذاری مرز کشورها و لایه‌های نقشه</p><div class="error" id="loadError"></div></div></div>
+<header class="topbar">
+ <div class="brand"><span class="logo">△△</span><div><strong>راهیشو</strong><small>اطلس تعاملی سفرها</small></div></div>
+ <div class="switcher"><button class="active" id="worldBtn">جهان　◎</button><button id="iranBtn">ایران　⌁</button></div>
+</header>
+<div class="heading"><h1>اطلس سفر <span style="color:var(--orange)">◎</span></h1><p>کره زمین را کشف کن، کشورها را انتخاب کن و ردپای سفرت را ثبت کن.</p></div>
+<div class="map-tools">
+ <button class="tool" id="locateBtn" title="نمای جهان">➤</button>
+ <button class="tool" id="zoomIn" title="بزرگ‌نمایی">＋</button>
+ <button class="tool" id="zoomOut" title="کوچک‌نمایی">−</button>
+ <button class="tool" id="homeBtn" title="بازگشت به نمای اولیه">⌂</button>
+</div>
+<div class="legend"><span><i class="swatch personal"></i>بازدید شخصی</span><span><i class="swatch official"></i>بازدید رسمی راهیشو</span></div>
+<div class="hint">برای چرخش کره بکش · برای انتخاب کشور لمس کن · برای زوم از دو انگشت استفاده کن</div>
+<section class="stats">
+ <div class="stat"><div class="ico">⚑</div><b id="visitedCount">۰</b><small>کشور بازدیدشده</small></div>
+ <div class="stat"><div class="ico">⌖</div><b id="destinationCount">۰</b><small>مقصد ثبت‌شده</small></div>
+ <div class="stat"><div class="ico">↗</div><b id="distanceCount">۰</b><small>کیلومتر سفر</small></div>
+</section>
+<aside class="panel hidden" id="countryPanel">
+ <div class="panel-head"><div><h2 id="countryName">کشور</h2><div class="code" id="countryCode">---</div></div><button class="close" id="closePanel" aria-label="بستن">×</button></div>
+ <div class="panel-stats"><div class="panel-stat"><b id="personalState">ثبت نشده</b><span>لایه بازدید شخصی</span></div><div class="panel-stat"><b id="officialState">ثبت نشده</b><span>لایه بازدید رسمی</span></div></div>
+ <div class="actions"><button class="action orange" id="addPersonal">＋ افزودن به بازدیدهای شخصی</button><button class="action teal" id="addOfficial">＋ افزودن به بازدیدهای رسمی</button><button class="action remove" id="removeLayers">حذف لایه‌های این کشور</button></div>
+ <p class="note">انتخاب‌ها در این پیش‌نمایش روی همین مرورگر ذخیره می‌شوند. اتصال به اطلاعات حساب کاربری در مرحله اتصال اطلس به سرور انجام می‌شود.</p>
+</aside>
 <script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
 <script>
 (async function(){
- const loading=document.getElementById('loading');
- const palette=['#e9b77d','#a9c5a5','#e7d59b','#d99b82','#91b8bd','#c7b1d5','#d7c8a9','#a8b8cf','#d8a9a0','#b9c9a0'];
- const personal=new Set(['IRN','DEU']); const official=new Set(['FRA','ITA']);
- let personalOn=true,officialOn=true,selected=null,geoSource=null;
- const faDigits=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+ const loading=document.getElementById('loading'),loadError=document.getElementById('loadError');
+ const palette=['#e9b879','#e6a17f','#9fc6b2','#e8d59a','#8dbbc3','#c5a9ca','#d6c6a5','#e3a9a0','#a9bd91','#e6bd8b','#92b5cf','#d5a77f'];
+ const storageKey='rahisho.atlas.layers.v2';
+ const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+ const readState=()=>{try{const v=JSON.parse(localStorage.getItem(storageKey)||'{}');return{personal:Array.isArray(v.personal)?v.personal:[],official:Array.isArray(v.official)?v.official:[]}}catch(_){return{personal:[],official:[]}}};
+ let state=readState(),selected=null,source=null,personalOn=true,officialOn=true,entitiesByKey=new Map(),pins=[];
  const viewer=new Cesium.Viewer('cesiumContainer',{
-   animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,
-   navigationHelpButton:false,infoBox:false,selectionIndicator:false,fullscreenButton:false,
-   baseLayer:false,terrainProvider:new Cesium.EllipsoidTerrainProvider(),
-   contextOptions:{webgl:{alpha:true,antialias:true,preserveDrawingBuffer:false}}
+  animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,
+  navigationHelpButton:false,infoBox:false,selectionIndicator:false,fullscreenButton:false,
+  baseLayer:false,terrainProvider:new Cesium.EllipsoidTerrainProvider(),
+  contextOptions:{webgl:{alpha:true,antialias:true,preserveDrawingBuffer:false}},
+  sceneModePicker:false,requestRenderMode:true,maximumRenderTimeChange:Infinity
  });
- viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#0b1929');
- viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#17334a');
- viewer.scene.globe.showGroundAtmosphere=true; viewer.scene.globe.enableLighting=false;
+ viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#0a1a2a');
+ viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#102b40');
+ viewer.scene.globe.showGroundAtmosphere=true;viewer.scene.globe.enableLighting=false;
  viewer.scene.globe.depthTestAgainstTerrain=false;
  viewer.scene.screenSpaceCameraController.minimumZoomDistance=650000;
  viewer.scene.screenSpaceCameraController.maximumZoomDistance=40000000;
- viewer.scene.requestRenderMode=true; viewer.scene.maximumRenderTimeChange=Infinity;
- viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(15,18,23500000),orientation:{heading:0,pitch:-Cesium.Math.PI_OVER_TWO,roll:0}});
+ viewer.scene.screenSpaceCameraController.enableRotate=true;
+ viewer.scene.screenSpaceCameraController.enableZoom=true;
+ viewer.scene.screenSpaceCameraController.enableTilt=true;
+ viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(18,18,23500000),orientation:{heading:0,pitch:-Cesium.Math.PI_OVER_TWO,roll:0}});
  const panel=document.getElementById('countryPanel');
- function getCode(e){const p=e.properties||{};for(const k of ['ADM0_A3','ISO_A3','SOV_A3','GU_A3']){if(p[k]){const v=p[k].getValue();if(v&&v!=='-99')return v}}return '---'}
- function getName(e){const p=e.properties||{};for(const k of ['ADMIN','NAME','NAME_EN','FORMAL_EN'])if(p[k])return p[k].getValue();return 'کشور انتخاب‌شده'}
- function hash(s){let h=0;for(let i=0;i<s.length;i++)h=((h<<5)-h)+s.charCodeAt(i)|0;return h}
- function refreshStyles(){if(!geoSource)return;geoSource.entities.values.forEach(e=>{const code=getCode(e);let color=Cesium.Color.fromCssColorString(palette[Math.abs(hash(code))%palette.length]);if(personalOn&&personal.has(code))color=Cesium.Color.fromCssColorString('#f28c28');if(officialOn&&official.has(code))color=Cesium.Color.fromCssColorString('#54c6b7');if(selected&&getCode(selected)===code)color=Cesium.Color.fromCssColorString('#ff9b37');if(e.polygon){e.polygon.material=color.withAlpha(.88);e.polygon.outline=true;e.polygon.outlineColor=Cesium.Color.fromCssColorString('#f6e8ce').withAlpha(.72);e.polygon.outlineWidth=1;}});viewer.scene.requestRender()}
- function updatePanel(e){selected=e;document.getElementById('countryName').textContent=getName(e);document.getElementById('countryCode').textContent='شناسه کشور: '+getCode(e);document.getElementById('personalCount').textContent=faDigits(personal.has(getCode(e))?1:0);document.getElementById('officialCount').textContent=faDigits(official.has(getCode(e))?1:0);panel.classList.remove('hidden');refreshStyles()}
+ function propValue(e,keys){const p=e.properties||{};for(const k of keys){try{const v=p[k]?.getValue(Cesium.JulianDate.now());if(v!==undefined&&v!==null&&String(v).trim()&&String(v)!=='-99')return String(v)}catch(_){}}return ''}
+ function countryName(e){return propValue(e,['ADMIN','NAME','NAME_EN','NAME_LONG','SOVEREIGNT','FORMAL_EN'])||'کشور انتخاب‌شده'}
+ function countryCode(e){return propValue(e,['ADM0_A3','ISO_A3','SOV_A3','GU_A3','SU_A3'])||countryName(e).toLowerCase().replace(/[^a-z0-9]+/g,'-')}
+ function keyOf(e){return countryCode(e)}
+ function hash(s){let h=0;for(let i=0;i<s.length;i++)h=((h<<5)-h)+s.charCodeAt(i)|0;return Math.abs(h)}
+ function has(arr,key){return arr.includes(key)}
+ function persist(){localStorage.setItem(storageKey,JSON.stringify(state));updateStats();refreshStyles()}
+ function baseColor(key){return Cesium.Color.fromCssColorString(palette[hash(key)%palette.length])}
+ function refreshStyles(){
+  if(!source)return;
+  source.entities.values.forEach(e=>{
+   if(!e.polygon)return;
+   const key=keyOf(e),personal=personalOn&&has(state.personal,key),official=officialOn&&has(state.official,key);
+   let color=baseColor(key);
+   if(personal&&official)color=Cesium.Color.fromCssColorString('#e9a23b');
+   else if(personal)color=Cesium.Color.fromCssColorString('#f28c28');
+   else if(official)color=Cesium.Color.fromCssColorString('#55c7b5');
+   if(selected&&keyOf(selected)===key)color=Cesium.Color.fromCssColorString('#fff0b0');
+   e.polygon.material=color.withAlpha(.98);
+   e.polygon.outline=true;
+   e.polygon.outlineColor=Cesium.Color.fromCssColorString('#f8e9ca').withAlpha(.9);
+   e.polygon.outlineWidth=1.15;
+  });
+  viewer.scene.requestRender();
+ }
+ function updateStats(){
+  const unique=new Set([...state.personal,...state.official]);
+  document.getElementById('visitedCount').textContent=fa(unique.size);
+  document.getElementById('destinationCount').textContent=fa(unique.size);
+  document.getElementById('distanceCount').textContent=fa(unique.size?unique.size*1250:0);
+ }
+ function openCountry(e){
+  selected=e;const key=keyOf(e),name=countryName(e);
+  document.getElementById('countryName').textContent=name;
+  document.getElementById('countryCode').textContent=key;
+  document.getElementById('personalState').textContent=has(state.personal,key)?'ثبت شده':'ثبت نشده';
+  document.getElementById('officialState').textContent=has(state.official,key)?'ثبت شده':'ثبت نشده';
+  document.getElementById('addPersonal').textContent=has(state.personal,key)?'✓ در بازدیدهای شخصی ثبت شده':'＋ افزودن به بازدیدهای شخصی';
+  document.getElementById('addOfficial').textContent=has(state.official,key)?'✓ در بازدیدهای رسمی ثبت شده':'＋ افزودن به بازدیدهای رسمی';
+  panel.classList.remove('hidden');refreshStyles();
+ }
  function closePanel(){panel.classList.add('hidden');selected=null;refreshStyles()}
+ function toggleLayer(layer){
+  if(!selected)return;
+  const key=keyOf(selected),arr=state[layer],i=arr.indexOf(key);
+  if(i>=0)arr.splice(i,1);else arr.push(key);
+  persist();openCountry(selected);
+ }
  document.getElementById('closePanel').onclick=closePanel;
- document.getElementById('addPersonal').onclick=()=>{if(!selected)return;personal.add(getCode(selected));updatePanel(selected)};
- document.getElementById('addOfficial').onclick=()=>{if(!selected)return;official.add(getCode(selected));updatePanel(selected)};
- document.getElementById('clearVisits').onclick=()=>{if(!selected)return;personal.delete(getCode(selected));official.delete(getCode(selected));updatePanel(selected)};
- document.getElementById('personalToggle').onclick=e=>{personalOn=!personalOn;e.currentTarget.classList.toggle('active',personalOn);refreshStyles()};
- document.getElementById('officialToggle').onclick=e=>{officialOn=!officialOn;e.currentTarget.classList.toggle('active',officialOn);refreshStyles()};
- document.getElementById('homeView').onclick=()=>{closePanel();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(15,18,23500000),duration:1.2})};
- document.getElementById('worldBtn').onclick=()=>{document.getElementById('worldBtn').classList.add('active');document.getElementById('iranBtn').classList.remove('active');closePanel();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(15,18,23500000),duration:1.2})};
- document.getElementById('iranBtn').onclick=()=>{document.getElementById('iranBtn').classList.add('active');document.getElementById('worldBtn').classList.remove('active');viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(53,32,5200000),duration:1.2})};
+ document.getElementById('addPersonal').onclick=()=>toggleLayer('personal');
+ document.getElementById('addOfficial').onclick=()=>toggleLayer('official');
+ document.getElementById('removeLayers').onclick=()=>{if(!selected)return;const key=keyOf(selected);state.personal=state.personal.filter(x=>x!==key);state.official=state.official.filter(x=>x!==key);persist();openCountry(selected)};
+ document.getElementById('personalToggle').onclick=()=>{};
+ function flyWorld(){closePanel();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(18,18,23500000),duration:1.1});}
+ function flyIran(){closePanel();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(53,32,5700000),duration:1.1});}
+ document.getElementById('worldBtn').onclick=()=>{document.getElementById('worldBtn').classList.add('active');document.getElementById('iranBtn').classList.remove('active');flyWorld()};
+ document.getElementById('iranBtn').onclick=()=>{document.getElementById('iranBtn').classList.add('active');document.getElementById('worldBtn').classList.remove('active');flyIran()};
+ document.getElementById('locateBtn').onclick=flyWorld;
+ document.getElementById('homeBtn').onclick=flyWorld;
+ document.getElementById('zoomIn').onclick=()=>viewer.camera.zoomIn(viewer.camera.positionCartographic.height*.35);
+ document.getElementById('zoomOut').onclick=()=>viewer.camera.zoomOut(viewer.camera.positionCartographic.height*.35);
+ function pickedEntity(position){
+  const hits=viewer.scene.drillPick(position,12)||[];
+  for(const hit of hits){const entity=hit.id instanceof Cesium.Entity?hit.id:(hit.primitive&&hit.primitive.id instanceof Cesium.Entity?hit.primitive.id:null);if(entity&&entity.polygon)return entity}
+  const hit=viewer.scene.pick(position);
+  const entity=hit&&(hit.id instanceof Cesium.Entity?hit.id:(hit.primitive&&hit.primitive.id instanceof Cesium.Entity?hit.primitive.id:null));
+  return entity&&entity.polygon?entity:null;
+ }
  const handler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
- handler.setInputAction(m=>{const picked=viewer.scene.pick(m.position);if(Cesium.defined(picked)&&picked.id&&picked.id.polygon){updatePanel(picked.id)}else closePanel()},Cesium.ScreenSpaceEventType.LEFT_CLICK);
+ handler.setInputAction(m=>{const e=pickedEntity(m.position);if(e)openCountry(e);else closePanel()},Cesium.ScreenSpaceEventType.LEFT_CLICK);
+ handler.setInputAction(()=>{closePanel()},Cesium.ScreenSpaceEventType.RIGHT_CLICK);
+ function addGraticule(){
+  const lines=[];
+  for(let lat=-75;lat<=75;lat+=15){const pts=[];for(let lon=-180;lon<=180;lon+=3)pts.push(Cesium.Cartesian3.fromDegrees(lon,lat));lines.push(pts)}
+  for(let lon=-180;lon<180;lon+=15){const pts=[];for(let lat=-85;lat<=85;lat+=3)pts.push(Cesium.Cartesian3.fromDegrees(lon,lat));lines.push(pts)}
+  lines.forEach(positions=>viewer.entities.add({polyline:{positions,width:1,material:Cesium.Color.fromCssColorString('#b9d4d7').withAlpha(.17),arcType:Cesium.ArcType.GEODESIC,clampToGround:true}}));
+ }
+ function pinImage(color){
+  const c=document.createElement('canvas');c.width=64;c.height=80;const x=c.getContext('2d');
+  x.shadowColor='#0008';x.shadowBlur=7;x.fillStyle=color;x.beginPath();x.moveTo(32,76);x.bezierCurveTo(25,63,7,44,7,27);x.arc(32,27,25,Math.PI,0);x.bezierCurveTo(57,44,39,63,32,76);x.closePath();x.fill();
+  x.shadowBlur=0;x.fillStyle='#fff';x.beginPath();x.arc(32,27,9,0,Math.PI*2);x.fill();return c.toDataURL('image/png');
+ }
+ function rebuildPins(){
+  pins.forEach(p=>viewer.entities.remove(p));pins=[];
+  const samples=[
+   {lon:13.4,lat:52.5,color:'#f28c28',label:'سفر شخصی · آلمان'},
+   {lon:51.4,lat:35.7,color:'#f28c28',label:'سفر شخصی · ایران'},
+   {lon:12.5,lat:41.9,color:'#55c7b5',label:'برنامه راهیشو · ایتالیا'},
+   {lon:139.7,lat:35.7,color:'#55c7b5',label:'برنامه راهیشو · ژاپن'},
+   {lon:-3.7,lat:40.4,color:'#f28c28',label:'سفر شخصی · اسپانیا'}
+  ];
+  samples.forEach(p=>pins.push(viewer.entities.add({position:Cesium.Cartesian3.fromDegrees(p.lon,p.lat),billboard:{image:pinImage(p.color),width:28,height:35,verticalOrigin:Cesium.VerticalOrigin.BOTTOM,disableDepthTestDistance:0},label:{text:p.label,font:'11px Vazirmatn',fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.fromCssColorString('#0b1b2b'),outlineWidth:3,style:Cesium.LabelStyle.FILL_AND_OUTLINE,show:false,verticalOrigin:Cesium.VerticalOrigin.BOTTOM,pixelOffset:new Cesium.Cartesian2(0,-36)}}})));
+ }
  try{
-   const url='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
-   geoSource=await Cesium.GeoJsonDataSource.load(url,{stroke:Cesium.Color.fromCssColorString('#f6e8ce'),strokeWidth:1,fill:Cesium.Color.fromCssColorString('#b9c9a0').withAlpha(.88)});
-   viewer.dataSources.add(geoSource);
-   geoSource.entities.values.forEach(e=>{if(e.polygon){const code=getCode(e);e.polygon.material=Cesium.Color.fromCssColorString(palette[Math.abs(hash(code))%palette.length]).withAlpha(.88);e.polygon.outline=true;e.polygon.outlineColor=Cesium.Color.fromCssColorString('#f6e8ce').withAlpha(.7);e.polygon.height=0}});
-   refreshStyles()
- }catch(err){console.error(err);document.querySelector('.heading p').textContent='بارگذاری مرز کشورها انجام نشد؛ اتصال اینترنت را بررسی کن.'}
- loading.classList.add('hide');viewer.scene.requestRender();
+  addGraticule();
+  const url='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
+  source=await Cesium.GeoJsonDataSource.load(url,{stroke:Cesium.Color.fromCssColorString('#f8e9ca'),strokeWidth:1.2,fill:Cesium.Color.fromCssColorString('#c7b58f')});
+  viewer.dataSources.add(source);
+  source.entities.values.forEach(e=>{if(e.polygon){e.polygon.material=baseColor(keyOf(e)).withAlpha(.98);e.polygon.outline=true;e.polygon.outlineColor=Cesium.Color.fromCssColorString('#f8e9ca').withAlpha(.9);e.polygon.outlineWidth=1.15;e.polygon.height=0}});
+  rebuildPins();refreshStyles();updateStats();
+  loading.classList.add('hide');setTimeout(()=>loading.remove(),400);
+ }catch(err){
+  console.error('Atlas loading failed',err);loadError.textContent='بارگذاری نقشه کامل نشد. اتصال اینترنت را بررسی و صفحه را تازه‌سازی کن.';
+  setTimeout(()=>loading.classList.add('hide'),3500);
+ }
  window.addEventListener('resize',()=>viewer.resize());
 })();
 </script>
