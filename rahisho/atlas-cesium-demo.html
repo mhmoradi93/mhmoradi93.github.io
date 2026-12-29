@@ -93,10 +93,41 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy)
  <p class="note">انتخاب‌ها در این پیش‌نمایش روی همین مرورگر ذخیره می‌شوند. اتصال به اطلاعات حساب کاربری در مرحله اتصال اطلس به سرور انجام می‌شود.</p>
 </aside>
 <script>window.CESIUM_BASE_URL="https://cdn.jsdelivr.net/npm/cesium@1.127/Build/Cesium/";</script>
-<script src="https://cdn.jsdelivr.net/npm/cesium@1.127/Build/Cesium/Cesium.js"></script>
+<script>
+window.__cesiumReady=(async()=>{
+ const sources=[
+  {script:'https://cdn.jsdelivr.net/npm/cesium@1.127/Build/Cesium/Cesium.js',base:'https://cdn.jsdelivr.net/npm/cesium@1.127/Build/Cesium/'},
+  {script:'https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js',base:'https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/'}
+ ];
+ let lastError;
+ for(const source of sources){
+  try{
+   window.CESIUM_BASE_URL=source.base;
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timer=setTimeout(()=>{script.remove();reject(new Error('Cesium script timeout'))},12000);
+    script.src=source.script;script.async=true;
+    script.onload=()=>{clearTimeout(timer);window.Cesium?resolve():reject(new Error('Cesium global missing'))};
+    script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Cesium CDN unavailable'))};
+    document.head.appendChild(script);
+   });
+   return true;
+  }catch(error){lastError=error;console.warn('Cesium source failed:',source.script,error)}
+ }
+ throw lastError||new Error('Cesium could not be loaded');
+})();
+</script>
 <script>
 (async function(){
  const loading=document.getElementById('loading'),loadError=document.getElementById('loadError');
+ const bootWatchdog=setTimeout(()=>{
+  if(!document.getElementById('loading'))return;
+  loadError.textContent='راه‌اندازی نقشه بیش از حد طول کشید. احتمالاً دسترسی به موتور نقشه یا WebGL محدود شده است.';
+  const spinner=document.querySelector('#loading .spinner');if(spinner)spinner.style.display='none';
+ },28000);
+ try{
+  await window.__cesiumReady;
+  if(!window.Cesium)throw new Error('Cesium did not initialize');
  const palette=['#e9b879','#e6a17f','#9fc6b2','#e8d59a','#8dbbc3','#c5a9ca','#d6c6a5','#e3a9a0','#a9bd91','#e6bd8b','#92b5cf','#d5a77f'];
  const storageKey='rahisho.atlas.layers.v2';
  const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
@@ -245,6 +276,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy)
   setTimeout(()=>{loading.classList.add('hide');setTimeout(()=>loading.remove(),400)},2200);
  }
  window.addEventListener('resize',()=>viewer.resize());
+ clearTimeout(bootWatchdog);
+ }catch(bootError){
+  console.error('Atlas boot failed:',bootError);
+  loadError.textContent='موتور نقشه بارگذاری نشد. اتصال CDN یا پشتیبانی WebGL مرورگر را بررسی کن.';
+  const spinner=document.querySelector('#loading .spinner');if(spinner)spinner.style.display='none';
+  setTimeout(()=>{loading.classList.add('hide');setTimeout(()=>loading.remove(),400)},1800);
+ }
 })();
 </script>
 </body>
