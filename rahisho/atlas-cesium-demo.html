@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.127/Build/Cesium/Widgets/widgets.css">
 <style>
 :root{--navy:#0b1b2b;--navy2:#10263a;--panel:#10283beF;--orange:#f28c28;--cream:#f4ead5;--muted:#aebdca;--line:#ffffff20;--teal:#55c7b5}
 *{box-sizing:border-box}
@@ -92,7 +92,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy)
  <div class="actions"><button class="action orange" id="addPersonal">＋ افزودن به بازدیدهای شخصی</button><button class="action teal" id="addOfficial">＋ افزودن به بازدیدهای رسمی</button><button class="action remove" id="removeLayers">حذف لایه‌های این کشور</button></div>
  <p class="note">انتخاب‌ها در این پیش‌نمایش روی همین مرورگر ذخیره می‌شوند. اتصال به اطلاعات حساب کاربری در مرحله اتصال اطلس به سرور انجام می‌شود.</p>
 </aside>
-<script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
+<script>window.CESIUM_BASE_URL="https://cdn.jsdelivr.net/npm/cesium@1.127/Build/Cesium/";</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.127/Build/Cesium/Cesium.js"></script>
 <script>
 (async function(){
  const loading=document.getElementById('loading'),loadError=document.getElementById('loadError');
@@ -215,15 +216,33 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy)
  }
  try{
   addGraticule();
-  const url='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
-  source=await Cesium.GeoJsonDataSource.load(url,{stroke:Cesium.Color.fromCssColorString('#f8e9ca'),strokeWidth:1.2,fill:Cesium.Color.fromCssColorString('#c7b58f')});
+  const countryUrls=[
+   'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson',
+   'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson'
+  ];
+  let geojson=null,lastLoadError=null;
+  for(const countryUrl of countryUrls){
+   try{
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),15000);
+    const response=await fetch(countryUrl,{signal:controller.signal,cache:'force-cache'});
+    clearTimeout(timeout);
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    geojson=await response.json();
+    if(!geojson||!Array.isArray(geojson.features)||!geojson.features.length)throw new Error('Invalid country GeoJSON');
+    break;
+   }catch(fetchError){lastLoadError=fetchError;console.warn('Country source failed:',countryUrl,fetchError)}
+  }
+  if(!geojson)throw lastLoadError||new Error('Country data unavailable');
+  source=await Cesium.GeoJsonDataSource.load(geojson,{stroke:Cesium.Color.fromCssColorString('#f8e9ca'),strokeWidth:1.2,fill:Cesium.Color.fromCssColorString('#c7b58f')});
   viewer.dataSources.add(source);
   source.entities.values.forEach(e=>{if(e.polygon){e.polygon.material=baseColor(keyOf(e)).withAlpha(.98);e.polygon.outline=true;e.polygon.outlineColor=Cesium.Color.fromCssColorString('#f8e9ca').withAlpha(.9);e.polygon.outlineWidth=1.15;e.polygon.height=0}});
   rebuildPins();refreshStyles();updateStats();
   loading.classList.add('hide');setTimeout(()=>loading.remove(),400);
  }catch(err){
-  console.error('Atlas loading failed',err);loadError.textContent='بارگذاری نقشه کامل نشد. اتصال اینترنت را بررسی و صفحه را تازه‌سازی کن.';
-  setTimeout(()=>loading.classList.add('hide'),3500);
+  console.error('Atlas loading failed',err);loadError.textContent='بارگذاری مرز کشورها انجام نشد. کره پایه قابل استفاده است؛ اتصال اینترنت را بررسی کن.';
+  const spinner=document.querySelector('#loading .spinner');if(spinner)spinner.style.display='none';
+  setTimeout(()=>{loading.classList.add('hide');setTimeout(()=>loading.remove(),400)},2200);
  }
  window.addEventListener('resize',()=>viewer.resize());
 })();
