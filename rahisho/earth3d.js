@@ -67,7 +67,7 @@ function drawFallbackGlobe(){
   const sphere=ctx.createRadialGradient(cx-r*.35,cy-r*.38,r*.04,cx,cy,r);sphere.addColorStop(0,'#173e58');sphere.addColorStop(.72,'#0b263e');sphere.addColorStop(1,'#061326');ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=sphere;ctx.fill();
   ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
   for(const feature of features){
-    const selected=visited.has(feature.id);ctx.fillStyle=selected?'rgba(247,199,76,.77)':'rgba(27,67,89,.72)';ctx.strokeStyle=selected?'rgba(255,226,112,.98)':'rgba(245,196,72,.9)';ctx.lineWidth=selected?1.7:1.05;ctx.shadowColor=selected?'#ffe36b':'#f7c64d';ctx.shadowBlur=selected?8:4;
+    const selected=visited.has(feature.id);ctx.fillStyle=selected?'#f28c28':landColor(feature);ctx.strokeStyle=selected?'#ffd19e':'rgba(245,229,199,.9)';ctx.lineWidth=selected?1.7:1.05;ctx.shadowColor=selected?'#ff9b43':'#e9d8b8';ctx.shadowBlur=selected?8:3;
     for(const polygon of geometryPolygons(feature.geometry||{})){
       const ring=polygon[0];if(!ring?.length)continue;const projected=ring.map(([lon,lat])=>rotatedPoint(lon,lat));if(projected.reduce((sum,p)=>sum+p.z,0)/projected.length<-.12)continue;
       ctx.beginPath();let active=false;for(let i=0;i<projected.length;i++){const p=projected[i];if(p.z>.015){const x=cx+p.x*r,y=cy-p.y*r;if(!active){ctx.moveTo(x,y);active=true}else ctx.lineTo(x,y)}else active=false}ctx.closePath();ctx.fill();ctx.stroke();
@@ -80,17 +80,24 @@ function drawTripPin(ctx,x,y,size){ctx.save();ctx.translate(x,y);ctx.scale(size/
 function mapX(lon){return (((lon+longitudeOffset+3600)%360)/360)*width}
 function ringPath(target,ring,offset){if(!ring?.length)return;const pts=ring.map(([lon,lat])=>[mapX(lon),((90-lat)/180)*height]);for(let i=1;i<pts.length;i++){const prev=pts[i-1][0],cur=pts[i][0];if(cur-prev>.5*width)for(let j=i;j<pts.length;j++)pts[j][0]-=width;else if(prev-cur>.5*width)for(let j=i;j<pts.length;j++)pts[j][0]+=width}target.moveTo(pts[0][0]+offset,pts[0][1]);for(let i=1;i<pts.length;i++)target.lineTo(pts[i][0]+offset,pts[i][1]);target.closePath()}
 function geometryPolygons(geometry){return geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates}
+const LAND_PALETTE=['#d9b77d','#d58d70','#91ad98','#e7c77f','#b7a4c7','#c5a77e','#83a9a0','#e3a18a'];
+function landColor(feature){const key=String(feature.id||feature.properties?.name||'land');let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))|0;return LAND_PALETTE[Math.abs(hash)%LAND_PALETTE.length]}
 function drawFeature(feature,selected){
+  const base=landColor(feature);
   for(const polygon of geometryPolygons(feature.geometry||{}))for(const shift of [-width,0,width]){
     const path=new Path2D();for(const ring of polygon){const temp=new Path2D();ringPath(temp,ring,shift);path.addPath(temp)}
-    ctx.fillStyle=selected?'rgba(247,199,76,.78)':'rgba(27,67,89,.74)';ctx.fill(path,'evenodd');
-    ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=selected?'#ffe36b':'#f7c64d';ctx.shadowBlur=selected?13:8;ctx.strokeStyle=selected?'rgba(255,226,112,.97)':'rgba(245,196,72,.88)';ctx.lineWidth=selected?2.15:1.15;ctx.stroke(path);ctx.restore();
-    ctx.strokeStyle=selected?'rgba(255,244,190,.72)':'rgba(255,224,135,.36)';ctx.lineWidth=.45;ctx.stroke(path);
+    ctx.fillStyle=selected?'#f28c28':base;ctx.fill(path,'evenodd');
+    ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=selected?'#ff9b43':'#e9d8b8';ctx.shadowBlur=selected?12:3;ctx.strokeStyle=selected?'#ffd19e':'rgba(245,229,199,.88)';ctx.lineWidth=selected?2.25:1.05;ctx.stroke(path);ctx.restore();
+    ctx.strokeStyle=selected?'rgba(255,244,225,.85)':'rgba(255,248,232,.28)';ctx.lineWidth=.42;ctx.stroke(path);
   }
 }
 function renderMap(){
-  const ocean=ctx.createLinearGradient(0,0,0,height);ocean.addColorStop(0,'#071428');ocean.addColorStop(.49,'#123149');ocean.addColorStop(1,'#061326');ctx.fillStyle=ocean;ctx.fillRect(0,0,width,height);
-  const ambient=ctx.createRadialGradient(width*.47,height*.47,60,width*.47,height*.47,width*.8);ambient.addColorStop(0,'rgba(28,89,115,.18)');ambient.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=ambient;ctx.fillRect(0,0,width,height);
+  const ocean=ctx.createLinearGradient(0,0,0,height);ocean.addColorStop(0,'#092238');ocean.addColorStop(.5,'#12384b');ocean.addColorStop(1,'#071a2c');ctx.fillStyle=ocean;ctx.fillRect(0,0,width,height);
+  const ambient=ctx.createRadialGradient(width*.47,height*.47,60,width*.47,height*.47,width*.8);ambient.addColorStop(0,'rgba(48,112,130,.18)');ambient.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=ambient;ctx.fillRect(0,0,width,height);
+  ctx.save();ctx.strokeStyle='rgba(218,231,222,.13)';ctx.lineWidth=1;
+  for(let lon=-180;lon<=180;lon+=30){const x=mapX(lon);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke()}
+  for(let lat=-60;lat<=60;lat+=30){const y=((90-lat)/180)*height;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke()}
+  ctx.restore();
   for(const feature of features)drawFeature(feature,visited.has(feature.id));
   mapTexture.needsUpdate=true;
 }

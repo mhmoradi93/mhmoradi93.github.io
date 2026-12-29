@@ -108,3 +108,80 @@
 .recommendation-item small,.recommendation-item em{display:block;color:#91a0b9;font-size:11px;font-style:normal}
 .recommendation-item b{display:block;color:#f2f4f8;margin:3px 0;font-size:14px}
 .recommendation-item>i{color:#f7d100;font-style:normal}
+
+
+/* ===== Atlas visual refresh: warm expedition palette + reference-inspired mobile layout ===== */
+:root{--green:#F28C28;--green-2:#3a2416;--yellow:#F28C28;--orange:#F28C28;--brand:#F28C28;--brand-ink:#17121a}
+body{background:#071321}
+.map-card,.stat-card,.upcoming-card,.memory-card{border-color:#26394b}
+.map-stage{background:radial-gradient(ellipse at 50% 45%,#12384b 0%,#0a2235 54%,#071321 100%)}
+.map-orbit{border-color:rgba(195,215,220,.13)}
+.globe-label{background:rgba(7,22,36,.86);border-color:rgba(235,220,192,.25);color:#e8e0d1;backdrop-filter:blur(12px)}
+.globe-label span{color:#F28C28}
+.map-tab.active,.text-button,.round-map-control,.zoom-iran span,.zoom-iran b{color:#F28C28}
+.map-tab.active{background:#3a2416}
+.legend-dot{background:#F28C28}
+.round-map-control{border-color:#8b552d;background:rgba(8,27,42,.9)}
+.map-foot{border-color:#26394b}
+.bottom-nav{background:#f7f5ef!important;border-top:1px solid #e6e0d5!important;box-shadow:0 -8px 28px #0002}
+.bottom-nav button{color:#6b6b70!important}
+.bottom-nav button.active{color:#e97818!important}
+.bottom-nav button.active span{background:#fff0e2;border-radius:16px;padding:4px 14px}
+.brand-mark{background:#F28C28!important;color:#fff!important}
+.primary-button{background:#F28C28!important;color:#17121a!important}
+@media(max-width:760px){
+  body{background:#071321}
+  .app-shell{display:block;min-height:100vh;padding-bottom:82px}
+  .rail{display:none}
+  #home.main{display:flex;flex-direction:column;gap:0;padding:0 14px 28px;max-width:none}
+  .topbar{order:0;position:relative;margin:0 -14px 12px;padding:13px 18px;background:#f7f5ef;border-bottom:1px solid #e6e0d5;min-height:64px}
+  .mobile-brand{display:flex;align-items:center;gap:9px;color:#151923;font-size:19px}
+  .mobile-brand .brand-mark{width:30px;height:30px;border-radius:10px 10px 10px 3px}
+  .welcome{display:none}
+  .top-actions{gap:9px}
+  .icon-button{width:38px;height:38px;background:transparent;border-color:#e4dfd6;color:#242b36}
+  .avatar{width:36px;height:36px}
+  .content-grid{display:contents}
+  .map-card{order:1;min-height:0;margin:0 -2px 14px;border-radius:22px;background:#0b1c2d;border-color:#31465a}
+  .map-head{padding:18px 17px 12px;gap:12px;align-items:center}
+  .map-head .eyebrow{color:#a7b5c3;font-size:11px}
+  .map-head h2{font-size:19px;color:#f5f2eb;line-height:1.5}
+  .map-tabs{background:#071321;border:1px solid #30465a;border-radius:99px;padding:3px;flex:none}
+  .map-tab{padding:8px 13px;border-radius:99px;color:#b5c0ca}
+  .map-tab.active{background:#F28C28;color:#fff}
+  .map-stage{min-height:0;height:clamp(350px,105vw,480px);background:radial-gradient(ellipse at 50% 48%,#17445a 0%,#0c293e 58%,#081a2b 100%)}
+  .globe-wrap{width:min(112%,520px);max-width:none}
+  .globe-label{bottom:4%;font-size:10px;padding:9px 14px;white-space:nowrap}
+  .map-caption{right:14px;bottom:12px;font-size:9px;color:#d0d6d9}
+  .zoom-iran{left:12px;bottom:10px;background:#10283a;border-color:#36536a;color:#e5e9e7}
+  .round-map-control{top:12px;left:12px;width:40px;height:40px;background:#0b2337;color:#F28C28}
+  .map-foot{padding:14px 16px;background:#0b1c2d;gap:12px}
+  .foot-text{font-size:10px;line-height:1.8}
+  .foot-text b{color:#f4eee3}
+  .text-button{white-space:nowrap;color:#F28C28}
+  .stats-row{order:2;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 14px}
+  .stat-card{min-height:90px;padding:12px;border-radius:16px;background:#101f31;border-color:#2b4054;gap:9px}
+  .stat-icon{width:34px;height:34px;font-size:17px}
+  .stat-copy>span{font-size:10px}
+  .stat-copy strong{font-size:16px}
+  .stat-copy small{font-size:9px}
+  .stat-ring{width:39px;height:39px}
+  .stat-next{grid-column:1/-1;min-height:78px}
+  .stat-next .stat-copy{padding-left:34px}
+  .side-column{order:3;display:flex}
+  .upcoming-card,.memory-card{border-radius:18px}
+  .bottom-quote{font-size:9px;line-height:1.8;flex-wrap:wrap}
+  .bottom-nav{position:fixed;z-index:15;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px max(8px,env(safe-area-inset-bottom));min-height:74px}
+  .bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;font-family:inherit;font-size:21px}
+  .bottom-nav button small{font-size:10px}
+}
+@media(max-width:420px){
+  .map-head{padding-inline:13px}
+  .map-head h2{font-size:17px}
+  .map-tab{padding:7px 10px;font-size:10px}
+  .map-stage{height:clamp(330px,104vw,420px)}
+  .globe-wrap{width:115%}
+  .map-caption{max-width:48%;line-height:1.6}
+  .map-caption .caption-sep{display:none}
+  .foot-text{max-width:58%}
+}
