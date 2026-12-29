@@ -18,9 +18,25 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.setSi
 const earthGroup=new THREE.Group();scene.add(earthGroup);
 const sphereGeometry=new THREE.SphereGeometry(1,96,72);
 const textureCanvas=document.createElement('canvas');textureCanvas.width=width;textureCanvas.height=height;
-const ctx=textureCanvas.getContext('2d',{alpha:false});
+const ctx=textureCanvas.getContext('2d',{alpha:true});
 const mapTexture=new THREE.CanvasTexture(textureCanvas);mapTexture.colorSpace=THREE.SRGBColorSpace;mapTexture.anisotropy=renderer.capabilities.getMaxAnisotropy();
-const earth=new THREE.Mesh(sphereGeometry,new THREE.MeshBasicMaterial({map:mapTexture}));earth.rotation.y=0;earthGroup.add(earth);
+const earthMaterial=new THREE.MeshBasicMaterial({color:0x0b2638});
+const earth=new THREE.Mesh(sphereGeometry,earthMaterial);earth.rotation.y=0;earthGroup.add(earth);
+const boundaryGeometry=new THREE.SphereGeometry(1.003,96,72);
+const boundaryMesh=new THREE.Mesh(boundaryGeometry,new THREE.MeshBasicMaterial({map:mapTexture,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));
+earthGroup.add(boundaryMesh);
+const satelliteLoader=new THREE.TextureLoader();
+satelliteLoader.load('https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png',texture=>{
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  // Shift the equirectangular NASA map to match the longitude convention used by the country geometry.
+  const source=texture.image,aligned=document.createElement('canvas');aligned.width=source.width;aligned.height=source.height;
+  const a=aligned.getContext('2d'),shift=Math.round(source.width*longitudeOffset/360);
+  a.drawImage(source,shift,0,source.width-shift,source.height,0,0,source.width-shift,source.height);
+  a.drawImage(source,0,0,shift,source.height,source.width-shift,0,shift,source.height);
+  const alignedTexture=new THREE.CanvasTexture(aligned);alignedTexture.colorSpace=THREE.SRGBColorSpace;alignedTexture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  earthMaterial.map=alignedTexture;earthMaterial.color.set(0xffffff);earthMaterial.needsUpdate=true;
+},undefined,error=>console.warn('NASA Blue Marble texture could not be loaded; using the dark globe fallback.',error));
 
 const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.055,72,56),new THREE.ShaderMaterial({
   vertexShader:`varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`,
@@ -67,7 +83,7 @@ function drawFallbackGlobe(){
   const sphere=ctx.createRadialGradient(cx-r*.35,cy-r*.38,r*.04,cx,cy,r);sphere.addColorStop(0,'#173e58');sphere.addColorStop(.72,'#0b263e');sphere.addColorStop(1,'#061326');ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=sphere;ctx.fill();
   ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
   for(const feature of features){
-    const selected=visited.has(feature.id);ctx.fillStyle=selected?'#f28c28':landColor(feature);ctx.strokeStyle=selected?'#ffd19e':'rgba(245,229,199,.9)';ctx.lineWidth=selected?1.7:1.05;ctx.shadowColor=selected?'#ff9b43':'#e9d8b8';ctx.shadowBlur=selected?8:3;
+    const selected=visited.has(feature.id);ctx.fillStyle=selected?'rgba(242,140,40,.78)':'rgba(27,67,89,.16)';ctx.strokeStyle=selected?'#ffb35e':'rgba(235,240,229,.5)';ctx.lineWidth=selected?1.9:.8;ctx.shadowColor=selected?'#ff8a24':'transparent';ctx.shadowBlur=selected?8:0;
     for(const polygon of geometryPolygons(feature.geometry||{})){
       const ring=polygon[0];if(!ring?.length)continue;const projected=ring.map(([lon,lat])=>rotatedPoint(lon,lat));if(projected.reduce((sum,p)=>sum+p.z,0)/projected.length<-.12)continue;
       ctx.beginPath();let active=false;for(let i=0;i<projected.length;i++){const p=projected[i];if(p.z>.015){const x=cx+p.x*r,y=cy-p.y*r;if(!active){ctx.moveTo(x,y);active=true}else ctx.lineTo(x,y)}else active=false}ctx.closePath();ctx.fill();ctx.stroke();
@@ -83,21 +99,19 @@ function geometryPolygons(geometry){return geometry.type==='Polygon'?[geometry.c
 const LAND_PALETTE=['#d9b77d','#d58d70','#91ad98','#e7c77f','#b7a4c7','#c5a77e','#83a9a0','#e3a18a'];
 function landColor(feature){const key=String(feature.id||feature.properties?.name||'land');let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))|0;return LAND_PALETTE[Math.abs(hash)%LAND_PALETTE.length]}
 function drawFeature(feature,selected){
-  const base=landColor(feature);
   for(const polygon of geometryPolygons(feature.geometry||{}))for(const shift of [-width,0,width]){
     const path=new Path2D();for(const ring of polygon){const temp=new Path2D();ringPath(temp,ring,shift);path.addPath(temp)}
-    ctx.fillStyle=selected?'#f28c28':base;ctx.fill(path,'evenodd');
-    ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=selected?'#ff9b43':'#e9d8b8';ctx.shadowBlur=selected?12:3;ctx.strokeStyle=selected?'#ffd19e':'rgba(245,229,199,.88)';ctx.lineWidth=selected?2.25:1.05;ctx.stroke(path);ctx.restore();
-    ctx.strokeStyle=selected?'rgba(255,244,225,.85)':'rgba(255,248,232,.28)';ctx.lineWidth=.42;ctx.stroke(path);
+    if(selected){
+      ctx.save();ctx.fillStyle='rgba(242,140,40,.72)';ctx.fill(path,'evenodd');
+      ctx.shadowColor='#ff8a24';ctx.shadowBlur=18;ctx.strokeStyle='#ff9b35';ctx.lineWidth=3.2;ctx.stroke(path);
+      ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,247,230,.98)';ctx.lineWidth=1.35;ctx.stroke(path);ctx.restore();
+    }else{
+      ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='rgba(235,240,229,.48)';ctx.lineWidth=.72;ctx.stroke(path);ctx.restore();
+    }
   }
 }
 function renderMap(){
-  const ocean=ctx.createLinearGradient(0,0,0,height);ocean.addColorStop(0,'#092238');ocean.addColorStop(.5,'#12384b');ocean.addColorStop(1,'#071a2c');ctx.fillStyle=ocean;ctx.fillRect(0,0,width,height);
-  const ambient=ctx.createRadialGradient(width*.47,height*.47,60,width*.47,height*.47,width*.8);ambient.addColorStop(0,'rgba(48,112,130,.18)');ambient.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=ambient;ctx.fillRect(0,0,width,height);
-  ctx.save();ctx.strokeStyle='rgba(218,231,222,.13)';ctx.lineWidth=1;
-  for(let lon=-180;lon<=180;lon+=30){const x=mapX(lon);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke()}
-  for(let lat=-60;lat<=60;lat+=30){const y=((90-lat)/180)*height;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke()}
-  ctx.restore();
+  ctx.clearRect(0,0,width,height);
   for(const feature of features)drawFeature(feature,visited.has(feature.id));
   mapTexture.needsUpdate=true;
 }
