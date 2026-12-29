@@ -73,6 +73,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy)
 <div class="heading"><h1>اطلس سفر <span style="color:var(--orange)">◎</span></h1><p>کره زمین را کشف کن، کشورها را انتخاب کن و ردپای سفرت را ثبت کن.</p></div>
 <div class="map-tools">
  <button class="tool" id="locateBtn" title="نمای جهان">➤</button>
+ <button class="tool active" id="personalToggle" title="نمایش یا مخفی‌کردن لایه بازدید شخصی">●</button>
+ <button class="tool active" id="officialToggle" title="نمایش یا مخفی‌کردن لایه بازدید رسمی">◆</button>
  <button class="tool" id="zoomIn" title="بزرگ‌نمایی">＋</button>
  <button class="tool" id="zoomOut" title="کوچک‌نمایی">−</button>
  <button class="tool" id="homeBtn" title="بازگشت به نمای اولیه">⌂</button>
@@ -81,8 +83,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy)
 <div class="hint">برای چرخش کره بکش · برای انتخاب کشور لمس کن · برای زوم از دو انگشت استفاده کن</div>
 <section class="stats">
  <div class="stat"><div class="ico">⚑</div><b id="visitedCount">۰</b><small>کشور بازدیدشده</small></div>
- <div class="stat"><div class="ico">⌖</div><b id="destinationCount">۰</b><small>مقصد ثبت‌شده</small></div>
- <div class="stat"><div class="ico">↗</div><b id="distanceCount">۰</b><small>کیلومتر سفر</small></div>
+ <div class="stat"><div class="ico">⌖</div><b id="destinationCount">۰</b><small>بازدید شخصی</small></div>
+ <div class="stat"><div class="ico">↗</div><b id="distanceCount">۰</b><small>بازدید رسمی</small></div>
 </section>
 <aside class="panel hidden" id="countryPanel">
  <div class="panel-head"><div><h2 id="countryName">کشور</h2><div class="code" id="countryCode">---</div></div><button class="close" id="closePanel" aria-label="بستن">×</button></div>
@@ -145,8 +147,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy)
  function updateStats(){
   const unique=new Set([...state.personal,...state.official]);
   document.getElementById('visitedCount').textContent=fa(unique.size);
-  document.getElementById('destinationCount').textContent=fa(unique.size);
-  document.getElementById('distanceCount').textContent=fa(unique.size?unique.size*1250:0);
+  document.getElementById('destinationCount').textContent=fa(state.personal.length);
+  document.getElementById('distanceCount').textContent=fa(state.official.length);
  }
  function openCountry(e){
   selected=e;const key=keyOf(e),name=countryName(e);
@@ -169,7 +171,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy)
  document.getElementById('addPersonal').onclick=()=>toggleLayer('personal');
  document.getElementById('addOfficial').onclick=()=>toggleLayer('official');
  document.getElementById('removeLayers').onclick=()=>{if(!selected)return;const key=keyOf(selected);state.personal=state.personal.filter(x=>x!==key);state.official=state.official.filter(x=>x!==key);persist();openCountry(selected)};
- document.getElementById('personalToggle').onclick=()=>{};
+ document.getElementById('personalToggle').onclick=()=>{personalOn=!personalOn;document.getElementById('personalToggle').classList.toggle('active',personalOn);refreshStyles()};
+ document.getElementById('officialToggle').onclick=()=>{officialOn=!officialOn;document.getElementById('officialToggle').classList.toggle('active',officialOn);refreshStyles()};
  function flyWorld(){closePanel();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(18,18,23500000),duration:1.1});}
  function flyIran(){closePanel();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(53,32,5700000),duration:1.1});}
  document.getElementById('worldBtn').onclick=()=>{document.getElementById('worldBtn').classList.add('active');document.getElementById('iranBtn').classList.remove('active');flyWorld()};
