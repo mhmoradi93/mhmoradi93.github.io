@@ -257,3 +257,35 @@ button.tile{cursor:pointer}.tile.on{border-color:#F7D100;background:#F7D1001a}
 .invite-mark{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:15px;background:#f7d100;color:#172033;font-size:23px}
 .invite-card small{color:#f7d100}.invite-card h3{margin:6px 0;color:#f4f6fb}.invite-card p{margin:0;color:#9eabc4;font-size:12px}
 .invite-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.invite-actions button{border:1px solid #46536c;border-radius:11px;padding:9px 13px;background:#17243c;color:#e8edf7;font:inherit;font-size:12px;cursor:pointer}.invite-actions button:first-child{background:#f7d100;border-color:#f7d100;color:#172033;font-weight:800}
+
+
+/* ===== Instagram poster travel cards ===== */
+.carousel-track{gap:12px}
+.carousel-trip{flex-basis:29%;height:450px;border-radius:26px;background:#111b31}
+.carousel-trip.is-active{flex-basis:40%;height:490px;border-color:#f7d10088}
+.carousel-photo{flex:0 0 62%;position:relative;background-color:#202b43;background-position:center 34%;background-size:cover!important;overflow:hidden}
+.carousel-photo:before{background:linear-gradient(180deg,#07101d08 30%,#07101de8 100%)}
+.carousel-photo:after{inset:9px;border-radius:18px}
+.carousel-photo-title{position:absolute;inset-inline:22px;bottom:22px;color:#fff;text-align:start;text-shadow:0 2px 14px #000a}
+.carousel-photo-title small{display:block;color:#f7d100;font-size:10px;font-weight:800;margin-bottom:5px}
+.carousel-photo-title h3{margin:0;font-size:clamp(17px,2vw,24px);line-height:1.5;font-weight:900}
+.carousel-info{padding:15px 18px 16px;gap:9px}
+.carousel-description{font-size:12px;line-height:1.9;color:#c0c9dc;min-height:44px}
+.carousel-details{font-size:10px;line-height:1.8;flex-wrap:wrap;justify-content:flex-start;gap:7px 14px}
+.carousel-price{font-size:14px;color:#f7d100}
+.carousel-bottom{gap:8px;flex-wrap:wrap}
+.carousel-bottom .tbadge{font-size:10px}
+@media(max-width:850px){
+ .trip-list.swipe-list{min-height:0;padding:4px 0}
+ .trip-carousel{max-width:520px;padding:4px 0}
+ .carousel-track{gap:0}
+ .carousel-trip{display:none}
+ .carousel-trip.is-active{display:flex;flex:0 0 100%;width:100%;height:auto;min-height:0;transform:none}
+ .carousel-photo{flex:0 0 auto;aspect-ratio:4/5;min-height:0}
+ .carousel-photo-title{inset-inline:20px;bottom:20px}
+ .carousel-photo-title h3{font-size:22px}
+ .carousel-info{padding:15px 17px 16px}
+ .carousel-description{font-size:12px;min-height:0}
+ .carousel-details{font-size:11px}
+ .carousel-hint{margin-top:12px}
+}
