@@ -20,51 +20,10 @@ const avatar=(id,size='')=>{const k=Object.keys(PEOPLE).indexOf(id);return `<spa
 const EV_ICON={transport:['✈️','#3b2f12'],stay:['🏠','#17332c'],food:['🍽️','#3a1d1d'],tour:['🚩','#1d2547'],fun:['🛶','#15313a']};
 const CAT={transport:['حمل‌ونقل','🚗','#3b2f12'],stay:['اقامت','🏠','#17332c'],food:['خوراک و نوشیدنی','🍽️','#3a1d1d'],fun:['سرگرمی','🎉','#2a2340']};
 const TRIPS=[
-{id:'qeshm',status:'upcoming',title:'قشم؛ جزیره‌ی نقره‌ای',place:'قشم، هرمزگان',dates:'۱۲ تا ۱۵ آذر ۱۴۰۵',short:'۱۲ – ۱۵ آذر',left:12,emoji:'🏝️',cover:'linear-gradient(160deg,#0f4c5c,#1b2f55 60%,#0b1325)',members:['me','f1','f2','f3','f5','f7'],cap:8,
- groups:[{city:'تهران',ev:[
-  {d:'پنجشنبه · ۱۲ آذر',t:'۰۶:۳۰',ty:'transport',title:'پرواز تهران ← قشم',loc:'فرودگاه مهرآباد، ترمینال ۴',go:6,note:'یک ساعت و نیم قبل از پرواز در فرودگاه باشید. بار مجاز هر نفر ۲۰ کیلوگرم است.'}]},
- {city:'قشم',ev:[
-  {d:'پنجشنبه · ۱۲ آذر',t:'۱۱:۳۰',ty:'stay',title:'تحویل اقامتگاه بوم‌گردی',loc:'روستای درگهان، قشم',go:6,note:'اتاق‌ها سه‌تخته است؛ تقسیم اتاق‌ها در گروه تلگرام هماهنگ می‌شود.'},
-  {d:'پنجشنبه · ۱۲ آذر',t:'۱۴:۰۰',ty:'food',title:'ناهار؛ ماهی تازه‌ی بندر',loc:'بندر درگهان، قشم',go:5,note:'غذای محلی با سالاد و نان تازه؛ هزینه‌ی ناهار جداگانه ثبت می‌شود.'},
-  {d:'پنجشنبه · ۱۲ آذر',t:'۱۷:۰۰',ty:'tour',title:'غروب‌گردی در ساحل نقره‌ای',loc:'ساحل نقره‌ای، قشم',go:6,note:'کفش راحت و یک لایه‌ی گرم برای هوای عصر همراه داشته باشید.'},
-  {d:'جمعه · ۱۳ آذر',t:'۰۸:۰۰',ty:'fun',title:'قایق‌سواری در جنگل‌های حرا',loc:'روستای گوران، قشم',go:6,note:'زمان قایق‌سواری به جزر و مد بستگی دارد؛ ساعت دقیق شب قبل اعلام می‌شود.'},
-  {d:'جمعه · ۱۳ آذر',t:'۱۶:۰۰',ty:'tour',title:'غار نمکدان',loc:'نمکدان، قشم',go:4,note:'طولانی‌ترین غار نمکی جهان؛ کفش ضدلغزش بپوشید.'},
-  {d:'جمعه · ۱۳ آذر',t:'۲۱:۰۰',ty:'tour',title:'شب‌گردی در دره‌ی ستارگان',loc:'دره‌ی ستارگان، قشم',go:5,note:'چراغ‌قوه‌ی کوچک و لباس گرم فراموش نشود.'},
-  {d:'شنبه · ۱۴ آذر',t:'۰۹:۳۰',ty:'tour',title:'ژئوپارک؛ تنگه‌ی چاهکوه',loc:'تنگه‌ی چاهکوه، قشم',go:6,note:'مسیر کوتاه پیاده‌روی دارد؛ آب کافی همراه داشته باشید.'},
-  {d:'یکشنبه · ۱۵ آذر',t:'۱۰:۰۰',ty:'transport',title:'پرواز بازگشت به تهران',loc:'فرودگاه بین‌المللی قشم',go:6,note:'ساعت ۸ صبح اقامتگاه را تحویل می‌دهیم.'}]}],
- costs:[
-  {d:'۳۰ آبان',t:'اجاره‌ی خودروی ۴×۴ برای سه روز',cat:'transport',total:5600000,payer:'f1',w:['me','f1','f2','f3']},
-  {d:'۲۹ آبان',t:'خرید خوراکی و میوه‌ی مسیر',cat:'food',total:2200000,payer:'me',w:['me','f1','f2','f3']},
-  {d:'۲۸ آبان',t:'بلیت ژئوپارک و غار نمکدان',cat:'fun',total:1800000,payer:'f3',w:['me','f1','f2','f3']},
-  {d:'۲۵ آبان',t:'رزرو قایق‌سواری جنگل حرا',cat:'fun',total:3600000,payer:'me',w:['me','f1','f2','f3']},
-  {d:'۲۳ آبان',t:'پیش‌پرداخت اقامتگاه بوم‌گردی',cat:'stay',total:12000000,payer:'f2',w:['me','f1','f2','f3']},
-  {d:'۲۰ آبان',t:'بلیت هواپیمای رفت‌وبرگشت',cat:'transport',total:16000000,payer:'f1',w:['me','f1','f2','f3']}],
- list:[['مدارک و ضروریات',[['کارت ملی و کارت بانکی',1],['بلیت و رزروها (روی گوشی)',1],['پول نقد برای روستاها',0],['شارژر و پاوربانک',0],['داروهای شخصی',0]]],
-  ['لباس و وسایل شخصی',[['لباس راحت و کفش پیاده‌روی',0],['کلاه و عینک آفتابی',1],['کرم ضدآفتاب',0],['لباس گرم برای شب',0],['مایو یا لباس مناسب دریا',0]]],
-  ['بهداشت و سلامت',[['ماسک و ضدعفونی‌کننده',0],['قرص ضدتهوع برای قایق',0],['حوله و وسایل بهداشتی',0]]]]},
-{id:'yazd',status:'registered',title:'یزد؛ شهر بادگیرها و ریگ زرین',place:'یزد',dates:'۲۶ تا ۲۹ آذر ۱۴۰۵',short:'۲۶ – ۲۹ آذر',left:26,emoji:'🕌',cover:'linear-gradient(160deg,#6b3f12,#3a2a4f 60%,#0b1325)',members:['me','f2','f4','f6'],cap:10,
- groups:[{city:'یزد',ev:[
-  {d:'پنجشنبه · ۲۶ آذر',t:'۰۷:۰۰',ty:'transport',title:'حرکت با اتوبوس VIP از تهران',loc:'ترمینال جنوب، تهران',go:4,note:'اتوبوس ساعت ۶:۴۵ شروع به سوار کردن می‌کند.'},
-  {d:'پنجشنبه · ۲۶ آذر',t:'۱۶:۰۰',ty:'stay',title:'تحویل هتل سنتی',loc:'بافت تاریخی یزد',go:4,note:'هتل در پیاده‌روی نزدیک مسجد جامع است.'},
-  {d:'جمعه · ۲۷ آذر',t:'۰۹:۰۰',ty:'tour',title:'پیاده‌روی در بافت تاریخی و بادگیرها',loc:'محله‌ی فهادان',go:4,note:'مسیر با راهنمای محلی انجام می‌شود.'},
-  {d:'جمعه · ۲۷ آذر',t:'۲۰:۰۰',ty:'food',title:'شام سنتی؛ قیمه‌نثار و شیرینی یزدی',loc:'رستوران سنتی، یزد',go:3,note:''},
-  {d:'شنبه · ۲۸ آذر',t:'۱۶:۰۰',ty:'fun',title:'غروب در ریگ زرین',loc:'ریگ زرین، یزد',go:4,note:'ماسه‌سواری اختیاری است.'}]}],
- costs:[
-  {d:'۲۸ آبان',t:'رزرو هتل سنتی',cat:'stay',total:9600000,payer:'f4',w:['me','f2','f4','f6']},
-  {d:'۲۵ آبان',t:'بلیت اتوبوس VIP',cat:'transport',total:4800000,payer:'me',w:['me','f2','f4','f6']},
-  {d:'۲۴ آبان',t:'راهنمای محلی بافت تاریخی',cat:'fun',total:2000000,payer:'f2',w:['me','f2','f4','f6']}],
- list:[['مدارک و ضروریات',[['کارت ملی',1],['بلیت اتوبوس',0],['شارژر و پاوربانک',0]]],['لباس و وسایل شخصی',[['لباس گرم برای شب‌های کویر',0],['کفش راحت',0],['شال یا کلاه',0]]]]},
-{id:'shiraz',status:'past',title:'شیراز؛ حافظیه تا تخت‌جمشید',place:'شیراز، فارس',dates:'۱۷ تا ۲۰ مهر ۱۴۰۵',short:'۱۷ – ۲۰ مهر',left:0,emoji:'🌹',cover:'linear-gradient(160deg,#5b1f3d,#2a2a55 60%,#0b1325)',members:['f3','f4','f1'],cap:12,
- groups:[{city:'شیراز',ev:[
-  {d:'پنجشنبه · ۱۷ دی',t:'۰۸:۰۰',ty:'transport',title:'پرواز تهران ← شیراز',loc:'فرودگاه مهرآباد',go:3,note:''},
-  {d:'پنجشنبه · ۱۷ دی',t:'۱۷:۰۰',ty:'tour',title:'آرامگاه حافظ؛ حافظیه',loc:'حافظیه، شیراز',go:3,note:'فال حافظ هم می‌گیریم.'},
-  {d:'جمعه · ۱۸ دی',t:'۰۹:۰۰',ty:'tour',title:'تخت‌جمشید و نقش رستم',loc:'مرودشت، فارس',go:3,note:'حدود سه ساعت زمان لازم است.'},
-  {d:'جمعه · ۱۸ دی',t:'۲۰:۰۰',ty:'food',title:'شام؛ کلم‌پلو شیرازی',loc:'میدان شهدا، شیراز',go:3,note:''},
-  {d:'شنبه · ۱۹ دی',t:'۱۰:۰۰',ty:'tour',title:'باغ ارم و مسجد نصیرالملک',loc:'شیراز',go:3,note:'ساعت ۸:۳۰ برای نورگیری مسجد بهترین زمان است.'}]}],
- costs:[
-  {d:'۲۹ آبان',t:'رزرو اقامتگاه',cat:'stay',total:6000000,payer:'f4',w:['me','f3','f4']},
-  {d:'۲۷ آبان',t:'بلیت هواپیما',cat:'transport',total:9000000,payer:'f3',w:['me','f3','f4']}],
- list:[['مدارک و ضروریات',[['کارت ملی',0],['بلیت هواپیما',0],['شارژر و پاوربانک',0]]],['لباس و وسایل شخصی',[['لباس گرم برای زمستان',0],['کفش راحت',0]]]]}];
+{id:'bushehr-night',status:'upcoming',title:'شب بوشهر',place:'تهران، تجریش',dates:'سه‌شنبه · ۲۴ آذر ۱۴۰۵',short:'۲۴ آذر · ۲۰ تا ۲۲',left:0,emoji:'🥁',poster:'assets/trips/shab-bushehr.jpg',description:'اجرای موسیقی گروه دریادل؛ شبی برای آشنایی با موسیقی و حال‌وهوای بوشهر.',priceLabel:'قیمت به‌زودی',members:[],cap:null,groups:[{city:'تجریش، تهران',ev:[{d:'سه‌شنبه · ۲۴ آذر ۱۴۰۵',t:'۲۰:۰۰ تا ۲۲:۰۰',ty:'fun',title:'اجرای موسیقی گروه دریادل',loc:'تجریش، تهران',go:0,note:'جزئیات تکمیلی برنامه متعاقباً اعلام می‌شود.'}]}],costs:[],list:[['پیش از حضور',[['بررسی اطلاعیه‌های نهایی برنامه',0],['هماهنگی مسیر رفت‌وآمد',0]]]]},
+{id:'deep-lut',status:'upcoming',title:'عمق لوت',place:'کویر لوت',dates:'۱۳ تا ۱۸ دی ۱۴۰۵',short:'۱۳ – ۱۸ دی · ۶ روزه',left:0,emoji:'🏜️',poster:'assets/trips/omgh-lut.jpg',description:'سفری ماجراجویانه در ریگ یلان، تنگه زبان‌مار و چشم لوت.',priceLabel:'قیمت به‌زودی',members:[],cap:null,groups:[{city:'کویر لوت',ev:[{d:'۱۳ تا ۱۸ دی ۱۴۰۵',t:'۶ روز',ty:'tour',title:'گشت‌وگذار در ریگ یلان، تنگه زبان‌مار و چشم لوت',loc:'کویر لوت',go:0,note:'جزئیات مسیر، اقامت و تجهیزات موردنیاز متعاقباً اعلام می‌شود.'}]}],costs:[],list:[['وسایل پیشنهادی',[['کفش مناسب طبیعت‌گردی',0],['لباس گرم برای شب کویر',0],['چراغ‌پیشانی و پاوربانک',0],['آب و وسایل شخصی',0]]]]},
+{id:'geminids',status:'upcoming',title:'بارش شهابی جوزایی',place:'محل برگزاری: اعلام می‌شود',dates:'یکشنبه · ۲۲ آذر ۱۴۰۵',short:'۲۲ آذر · ۱۸ تا ۲۲',left:0,emoji:'🌠',poster:'assets/trips/geminids.jpg',description:'همراهی در شب اوج بارش شهابی جوزایی؛ رصد آسمان و تجربه‌ی یک شب متفاوت.',priceLabel:'قیمت به‌زودی',members:[],cap:null,groups:[{city:'محل رصد',ev:[{d:'یکشنبه · ۲۲ آذر ۱۴۰۵',t:'۱۸:۰۰ تا ۲۲:۰۰',ty:'tour',title:'رصد بارش شهابی جوزایی',loc:'محل برگزاری متعاقباً اعلام می‌شود',go:0,note:'زمان برنامه مطابق پوستر است؛ محل دقیق برگزاری هنوز مشخص نشده است.'}]}],costs:[],list:[['وسایل پیشنهادی',[['لباس گرم',0],['زیرانداز یا صندلی تاشو',0],['چراغ‌قوه با نور ملایم',0]]]]}
+];
 const TRIP=id=>TRIPS.find(t=>t.id===id);
  const visibleTrips=()=>tripFilter==='past'?TRIPS.filter(t=>t.status==='past'):tripFilter==='registered'?TRIPS.filter(t=>isReg(t)):tripFilter==='invites'?[]:TRIPS.filter(t=>t.status!=='past');
 const isReg=t=>!!S.registered[t.id];
@@ -115,17 +74,15 @@ function renderSwipeDeck(){
  const slots=[-1,0,1].map(offset=>{
   const idx=(swipeIndex+offset+count)%count,t=deckTrips[idx],active=offset===0;
   return `<article class="carousel-trip ${active?'is-active':offset<0?'is-prev':'is-next'}" style="--slot:${offset};--slot-x:${offset===0?'0%':offset<0?'-88%':'88%'}" data-carousel-index="${idx}" data-trip="${t.id}" tabindex="0" role="button" aria-label="جزئیات سفر ${t.title}">
-   <div class="carousel-photo" style="background:${t.cover}">
-    <span class="carousel-photo-glow"></span><span class="carousel-emoji">${t.emoji}</span>
-    <span class="carousel-days">${t.status==='past'?'سفر انجام‌شده':`${F(t.left)} روز تا سفر`}</span>
+   <div class="carousel-photo" style="background-image:linear-gradient(180deg,#07101d00 45%,#07101de8 100%),url('${t.poster}')">
+    <span class="carousel-days">برنامه‌ی راهیشو</span>
     <span class="carousel-counter">${F(idx+1)} / ${F(count)}</span>
+    <div class="carousel-photo-title"><small>ماجرا داریم</small><h3>${t.title}</h3></div>
    </div>
    <div class="carousel-info">
-    <small class="carousel-kicker">پیشنهاد راهیشو</small>
-    <h3>${t.title}</h3><p class="carousel-place">⌖ ${t.place}</p>
-    <div class="carousel-description">یک تجربه‌ی تازه برای کشف مقصدی متفاوت و ساختن خاطره‌های ماندگار.</div>
-    <div class="carousel-details"><span>▣ ${t.short}</span><span>◉ ${F(t.members.length)} همسفر</span></div>
-    <div class="carousel-bottom"><span class="stack">${t.members.slice(0,3).map(m=>avatar(m,'sm')).join('')}${t.members.length>3?`<i>+${F(t.members.length-3)}</i>`:''}</span><span class="tbadge ${isReg(t)?'ok':''}">${t.status==='past'?'✓ سفر انجام‌شده':isReg(t)?'✓ ثبت‌نام‌شده':'ثبت‌نام باز'}</span></div>
+    <p class="carousel-description">${t.description}</p>
+    <div class="carousel-details"><span>▣ ${t.short}</span><span>⌖ ${t.place}</span></div>
+    <div class="carousel-bottom"><strong class="carousel-price">${t.priceLabel||'قیمت به‌زودی'}</strong><span class="tbadge ${isReg(t)?'ok':''}">${isReg(t)?'✓ ثبت‌نام‌شده':'اطلاعات ثبت‌نام'}</span></div>
    </div>
   </article>`;
  }).join('');
