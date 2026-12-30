@@ -116,7 +116,7 @@ function renderDetail(el){
   const tabs=[['events','برنامه'],['costs','هزینه‌ها'],['list','چک‌لیست'],['chat','چت']];
   el.innerHTML=`<div class="page-inner detail"><header class="page-hero"><div class="hero-nav"><button class="round-btn" data-act="back" aria-label="بازگشت">→</button><span class="sp"></span><button class="round-btn" data-act="members" aria-label="اعضا">👥</button><button class="round-btn" data-act="settings" aria-label="تنظیمات">⚙</button></div>
    <div class="hero-top"><div><span class="eyebrow">جزئیات سفر</span><h1>${t.title}</h1></div></div>
-   <div class="chip-row"><span class="chip">🗓 ${t.dates}</span><span class="chip">${F(t.members.length)} از ${F(t.cap)} نفر</span></div></header>
+   <div class="chip-row"><span class="chip">🗓 ${t.dates}</span><span class="chip">${t.cap?`${F(t.members.length)} از ${F(t.cap)} نفر`:'ظرفیت و ثبت‌نام به‌زودی اعلام می‌شود'}</span></div></header>
    <nav class="tabs" role="tablist">${tabs.map(x=>`<button role="tab" class="${tab===x[0]?'active':''}" data-tab="${x[0]}">${x[1]}</button>`).join('')}</nav>
    ${isReg(t)?'':`<div class="reg-banner"><span>هنوز توی این سفر ثبت‌نام نکرده‌ای.</span><button class="btn-y" data-act="register">ثبت‌نام در سفر</button></div>`}
    <section class="panel">${{events:tEvents,costs:tCosts,list:tList,chat:tChat}[tab](t)}</section></div>`;
