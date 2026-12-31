@@ -289,3 +289,29 @@ button.tile{cursor:pointer}.tile.on{border-color:#F7D100;background:#F7D1001a}
  .carousel-details{font-size:11px}
  .carousel-hint{margin-top:12px}
 }
+
+
+/* Mobile poster card layout fix: reset the old absolute carousel positioning */
+@media(max-width:760px){
+  .trip-list.swipe-list{min-height:0!important;overflow:visible!important;padding:8px 0 18px!important}
+  .trip-carousel{width:100%!important;max-width:100%!important;overflow:hidden!important;padding:8px 0!important}
+  .carousel-track{height:auto!important;min-height:0!important;display:block!important;position:relative!important;overflow:hidden!important;padding:0!important}
+  .carousel-trip,.carousel-trip.is-active{
+    position:relative!important;left:auto!important;top:auto!important;
+    width:min(100% - 28px,390px)!important;max-width:390px!important;
+    height:auto!important;min-height:0!important;margin:0 auto!important;
+    transform:none!important;opacity:1!important;filter:none!important;
+    display:flex!important;flex-direction:column!important;
+  }
+  .carousel-trip:not(.is-active){display:none!important}
+  .carousel-photo{
+    flex:0 0 auto!important;width:100%!important;aspect-ratio:4/5!important;
+    min-height:0!important;height:auto!important;background-position:center 30%!important;
+    background-size:cover!important;
+  }
+  .carousel-photo:before{z-index:0!important;pointer-events:none}
+  .carousel-photo:after{z-index:1!important}
+  .carousel-photo-title{z-index:2!important}
+  .carousel-info{flex:0 0 auto!important;min-height:0!important}
+  .carousel-hint{position:relative!important;z-index:4!important}
+}
