@@ -291,27 +291,91 @@ button.tile{cursor:pointer}.tile.on{border-color:#F7D100;background:#F7D1001a}
 }
 
 
-/* Mobile poster card layout fix: reset the old absolute carousel positioning */
+/* Mobile carousel: centered card with visible neighboring cards */
 @media(max-width:760px){
-  .trip-list.swipe-list{min-height:0!important;overflow:visible!important;padding:8px 0 18px!important}
-  .trip-carousel{width:100%!important;max-width:100%!important;overflow:hidden!important;padding:8px 0!important}
-  .carousel-track{height:auto!important;min-height:0!important;display:block!important;position:relative!important;overflow:hidden!important;padding:0!important}
-  .carousel-trip,.carousel-trip.is-active{
-    position:relative!important;left:auto!important;top:auto!important;
-    width:min(100% - 28px,390px)!important;max-width:390px!important;
-    height:auto!important;min-height:0!important;margin:0 auto!important;
-    transform:none!important;opacity:1!important;filter:none!important;
-    display:flex!important;flex-direction:column!important;
+  .trip-list.swipe-list{
+    min-height:0!important;
+    overflow:hidden!important;
+    padding:8px 0 18px!important;
   }
-  .carousel-trip:not(.is-active){display:none!important}
+  .trip-carousel{
+    width:100%!important;
+    max-width:100%!important;
+    overflow:visible!important;
+    padding:8px 0!important;
+  }
+  .carousel-track{
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    height:clamp(455px,140vw,560px)!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    padding:0!important;
+    touch-action:pan-y;
+  }
+  .carousel-trip,.carousel-trip.is-active{
+    position:absolute!important;
+    left:50%!important;
+    top:50%!important;
+    width:min(74vw,300px)!important;
+    max-width:300px!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    transform:translate(-50%,-50%)!important;
+    transform-origin:center center!important;
+    opacity:1!important;
+    filter:none!important;
+    transition:transform .42s cubic-bezier(.22,.75,.25,1),opacity .42s ease,filter .42s ease!important;
+    border-radius:24px!important;
+  }
+  .carousel-trip.is-active{
+    z-index:4!important;
+    transform:translate(-50%,-50%) scale(1)!important;
+    border-color:#f7d10088!important;
+    box-shadow:0 18px 42px #0009,0 0 0 1px #f7d10018!important;
+  }
+  .carousel-trip.is-prev{
+    z-index:2!important;
+    transform:translate(-50%,-50%) translateX(-82%) scale(.91)!important;
+    opacity:.82!important;
+  }
+  .carousel-trip.is-next{
+    z-index:2!important;
+    transform:translate(-50%,-50%) translateX(82%) scale(.91)!important;
+    opacity:.82!important;
+  }
+  .carousel-trip.is-leaving-left{
+    z-index:5!important;
+    transform:translate(-50%,-50%) translateX(-125%) rotate(-4deg) scale(.88)!important;
+    opacity:0!important;
+  }
+  .carousel-trip.is-leaving-right{
+    z-index:5!important;
+    transform:translate(-50%,-50%) translateX(125%) rotate(4deg) scale(.88)!important;
+    opacity:0!important;
+  }
+  .carousel-trip.is-entering{animation:carousel-arrive .42s cubic-bezier(.22,.75,.25,1) both}
   .carousel-photo{
-    flex:0 0 auto!important;width:100%!important;aspect-ratio:4/5!important;
-    min-height:0!important;height:auto!important;background-position:center 30%!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    aspect-ratio:4/5!important;
+    min-height:0!important;
+    height:auto!important;
+    background-position:center 30%!important;
     background-size:cover!important;
   }
   .carousel-photo:before{z-index:0!important;pointer-events:none}
   .carousel-photo:after{z-index:1!important}
-  .carousel-photo-title{z-index:2!important}
-  .carousel-info{flex:0 0 auto!important;min-height:0!important}
-  .carousel-hint{position:relative!important;z-index:4!important}
+  .carousel-photo-title{z-index:2!important;inset-inline:16px!important;bottom:16px!important}
+  .carousel-photo-title h3{font-size:clamp(17px,5vw,21px)!important}
+  .carousel-info{flex:0 0 auto!important;min-height:0!important;padding:12px 14px 14px!important;gap:7px!important}
+  .carousel-description{font-size:11px!important;line-height:1.75!important;min-height:0!important}
+  .carousel-details{font-size:10px!important;gap:5px 10px!important}
+  .carousel-bottom{gap:6px!important}
+  .carousel-price{font-size:12px!important}
+  .carousel-hint{position:relative!important;z-index:6!important;margin-top:8px!important}
 }
